@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-portal-ink: #111827;
+  --color-portal-mist: #f8fafc;
+  --color-portal-card: #ffffff;
+  --color-portal-blue: #2563eb;
+  --color-portal-cyan: #06b6d4;
+  --color-portal-muted: #64748b;
+  --color-portal-line: #dbeafe;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
