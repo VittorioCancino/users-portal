@@ -27,6 +27,9 @@ hydra_client:
     - users.me.profile.read
     - users.me.services.user-portal.roles.read
     - users.read
+    - users.write
+    - services.self-register
+    - services.self.maintainer-account.write
     - user-registration.codes.validate
     - user-registration.registrations.write
     - user-registration.invitations.write
@@ -35,6 +38,14 @@ hydra_client:
     - user-registration.invitations.delete
   audiences:
     - resource-server
+
+service_bootstrap:
+  enabled: true
+  token_scopes:
+    - services.self-register
+    - services.self.maintainer-account.write
+  maintainer_account:
+    email: maintainer@user-portal.local
 
 runtime_env:
   file: .env.local
@@ -45,6 +56,11 @@ runtime_env:
     USER_PORTAL_REGISTRATION_CODE_VERIFY_PATH: /user-registration/validate-code
     USER_PORTAL_REGISTRATION_COMPLETE_PATH: /user-registration/register
     USER_PORTAL_REGISTRATION_M2M_SCOPE: user-registration.codes.validate user-registration.registrations.write
+    USER_PORTAL_SERVICE_BOOTSTRAP_SCOPE:
+      from: service_bootstrap.token_scopes
+      join: " "
+    USER_PORTAL_MAINTAINER_EMAIL:
+      from: service_bootstrap.maintainer_account.email
     AUTH_URL: http://localhost:3004
     USER_PORTAL_HYDRA_ID:
       from: hydra_client.id
@@ -52,9 +68,7 @@ runtime_env:
     USER_PORTAL_HYDRA_AUDIENCE:
       from: hydra_client.audiences
       join: " "
-    USER_PORTAL_HYDRA_SCOPE:
-      from: hydra_client.scopes
-      join: " "
+    USER_PORTAL_HYDRA_SCOPE: openid profile email users.me.profile.read users.me.services.user-portal.roles.read users.read users.write user-registration.invitations.write user-registration.invitations.read user-registration.invitations.approve user-registration.invitations.delete
     USER_PORTAL_POST_LOGOUT_REDIRECT_URI: http://localhost:3004/
   generated:
     AUTH_SECRET:
@@ -62,3 +76,6 @@ runtime_env:
       bytes: 32
     USER_PORTAL_HYDRA_SECRET:
       from: hydra_registration
+    USER_PORTAL_MAINTAINER_PASSWORD:
+      type: hex
+      bytes: 16
