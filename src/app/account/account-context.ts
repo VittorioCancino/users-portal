@@ -21,7 +21,11 @@ export async function getAdminAccountContext(): Promise<
   const session = await auth();
 
   if (!session?.user?.id) {
-    redirect("/");
+    redirect("/login");
+  }
+
+  if (session.accountType === "maintainer") {
+    redirect("/account/maintainer");
   }
 
   const accessToken = await getServerHydraAccessToken();

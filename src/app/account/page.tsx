@@ -101,7 +101,11 @@ export default async function AccountPage() {
   const session = await auth();
 
   if (!session?.user?.id) {
-    redirect("/");
+    redirect("/login");
+  }
+
+  if (session.accountType === "maintainer") {
+    redirect("/account/maintainer");
   }
 
   const hydraAccessToken = await getServerHydraAccessToken();

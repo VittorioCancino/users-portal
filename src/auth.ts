@@ -1,7 +1,16 @@
 import NextAuth from "next-auth";
 import type { OIDCConfig } from "next-auth/providers";
 
+import {
+  getPortalAccountType,
+  getPortalAccountTypeFromClaims,
+  getPortalAccountTypeFromIdToken,
+} from "@/lib/auth/account-type";
+
 interface HydraProfile {
+  account_type?: string;
+  accountType?: string;
+  acr?: string;
   sub: string;
   email?: string;
   name?: string;
@@ -72,21 +81,36 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.sub = profile.sub;
       }
 
+      token.accountType =
+        getPortalAccountTypeFromClaims(profile) ?? token.accountType;
+
       if (account?.access_token) {
         token.hydraAccessToken = account.access_token;
       }
 
       if (account?.id_token) {
         token.hydraIdToken = account.id_token;
+        token.accountType =
+          getPortalAccountTypeFromIdToken(account.id_token) ?? token.accountType;
       }
 
       if (account?.refresh_token) {
         token.hydraRefreshToken = account.refresh_token;
       }
 
+      token.accountType = getPortalAccountType({
+        accountType: token.accountType,
+        subject: token.sub,
+      });
+
       return token;
     },
     async session({ session, token }) {
+      session.accountType = getPortalAccountType({
+        accountType: token.accountType,
+        subject: token.sub,
+      });
+
       if (!session.user || !token.sub) {
         return session;
       }
