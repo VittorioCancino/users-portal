@@ -3,7 +3,7 @@ import "server-only";
 import {
   getOwnProfile,
   getOwnServiceRoles,
-  getUserPortalServiceKey,
+  getUserPortalClientId,
   ResourceServerRequestError,
   type UserMeProfile,
   type UserMeServiceRoles,
@@ -22,18 +22,18 @@ export function isPortalAdmin(account: CurrentAccount): boolean {
   return account.serviceRoles.roles.includes("admin");
 }
 
-function getAccountErrorMessage(error: unknown, serviceKey: string): string {
+function getAccountErrorMessage(error: unknown, clientId: string): string {
   if (error instanceof ResourceServerRequestError) {
     if (error.status === 401) {
       return "Your Hydra access token is no longer active. Sign out and sign in again.";
     }
 
     if (error.status === 403) {
-      return `The user-portal Hydra client needs users.me.profile.read and users.me.services.${serviceKey}.roles.read scopes.`;
+      return `The user-portal Hydra client needs users.me.profile.read and users.me.services.${clientId}.roles.read scopes.`;
     }
 
     if (error.status === 404) {
-      return `The ${serviceKey} service or the signed-in user was not found in the resource server.`;
+      return `The ${clientId} service or the signed-in user was not found in the resource server.`;
     }
 
     return error.message;
@@ -45,17 +45,17 @@ function getAccountErrorMessage(error: unknown, serviceKey: string): string {
 export async function loadCurrentAccount(
   accessToken: string,
 ): Promise<{ data?: CurrentAccount; error?: string }> {
-  const serviceKey = getUserPortalServiceKey();
+  const clientId = getUserPortalClientId();
 
   try {
     const [profile, serviceRoles] = await Promise.all([
       getOwnProfile(accessToken),
-      getOwnServiceRoles(accessToken, serviceKey),
+      getOwnServiceRoles(accessToken, clientId),
     ]);
 
     return { data: { profile, serviceRoles } };
   } catch (error) {
     console.error("Unable to load user-portal account data", error);
-    return { error: getAccountErrorMessage(error, serviceKey) };
+    return { error: getAccountErrorMessage(error, clientId) };
   }
 }

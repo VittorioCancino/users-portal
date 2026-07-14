@@ -3,8 +3,8 @@ import "server-only";
 import { ResourceServerRequestError } from "@/lib/resource-server/me";
 
 export type ResourceUserService = {
+  clientId: string;
   id: string;
-  key: string;
   laboratory?: ResourceUserLaboratory | null;
   name: string;
   roles: string[];
@@ -45,10 +45,10 @@ export type ResourceUserList = {
 };
 
 export type ListUsersInput = {
+  clientId?: string;
   page?: number;
   pageSize?: number;
   search?: string;
-  serviceKey?: string;
   status?: string;
 };
 
@@ -180,8 +180,8 @@ function toService(value: unknown): ResourceUserService {
   const roles = value.roles;
 
   return {
+    clientId: readString(value, "clientId"),
     id: readString(value, "id"),
-    key: readString(value, "key"),
     laboratory: toLaboratory(value.laboratory),
     name: readString(value, "name"),
     roles: Array.isArray(roles)
@@ -237,7 +237,7 @@ export async function listUsers(
 
   if (input.search?.trim()) params.set("search", input.search.trim());
   if (input.status?.trim()) params.set("status", input.status.trim());
-  if (input.serviceKey?.trim()) params.set("serviceKey", input.serviceKey.trim());
+  if (input.clientId?.trim()) params.set("clientId", input.clientId.trim());
 
   const payload = await resourceServerFetch(`/users?${params.toString()}`, accessToken);
   const items = payload.items;

@@ -136,7 +136,7 @@ function ServicesPanel({ services }: { services: ResourceUserService[] }) {
               <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-portal-ink">
                 {service.name}
               </h3>
-              <p className="mt-1 text-sm text-portal-muted">{service.key}</p>
+              <p className="mt-1 text-sm text-portal-muted">{service.clientId}</p>
             </div>
             <RoleTags roles={service.roles} />
           </div>

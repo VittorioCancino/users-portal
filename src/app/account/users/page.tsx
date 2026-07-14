@@ -132,18 +132,18 @@ function StatusShortcuts({
 }
 
 function ActiveFilters({
+  clientId,
   search,
-  serviceKey,
   status,
 }: {
+  clientId: string;
   search: string;
-  serviceKey: string;
   status: string;
 }) {
   const filters = [
     search ? `Search: ${search}` : undefined,
     status ? `Status: ${status}` : undefined,
-    serviceKey ? `Service: ${serviceKey}` : undefined,
+    clientId ? `Service client id: ${clientId}` : undefined,
   ].filter((filter): filter is string => Boolean(filter));
 
   if (filters.length === 0) {
@@ -246,14 +246,14 @@ function UsersTable({ users }: { users: ResourceUserSummary[] }) {
 }
 
 function UsersFilters({
+  clientId,
   pageSize,
   search,
-  serviceKey,
   status,
 }: {
+  clientId: string;
   pageSize: number;
   search: string;
-  serviceKey: string;
   status: string;
 }) {
   return (
@@ -283,11 +283,11 @@ function UsersFilters({
         </select>
       </label>
       <label className="grid gap-2 text-sm font-semibold text-portal-ink">
-        Service
+        Service Client ID
         <input
           className="rounded-2xl border border-portal-line bg-white px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-blue"
-          defaultValue={serviceKey}
-          name="serviceKey"
+          defaultValue={clientId}
+          name="clientId"
           placeholder="user-portal"
           type="text"
         />
@@ -390,13 +390,13 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
   const pageSize = parsePositiveInteger(firstParam(params.pageSize), 10);
   const search = firstParam(params.search).trim();
   const status = firstParam(params.status).trim();
-  const serviceKey = firstParam(params.serviceKey).trim();
+  const clientId = firstParam(params.clientId).trim();
   const currentQuery = {
     page: String(page),
     pageSize: String(pageSize),
     ...(search ? { search } : {}),
     ...(status ? { status } : {}),
-    ...(serviceKey ? { serviceKey } : {}),
+    ...(clientId ? { clientId } : {}),
   };
 
   let users: ResourceUserList;
@@ -406,7 +406,7 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
       page,
       pageSize,
       search,
-      serviceKey,
+      clientId,
       status,
     });
   } catch (error) {
@@ -441,12 +441,12 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
         <DirectoryStats users={users} />
         <StatusShortcuts currentQuery={currentQuery} status={status} />
         <UsersFilters
+          clientId={clientId}
           pageSize={pageSize}
           search={search}
-          serviceKey={serviceKey}
           status={status}
         />
-        <ActiveFilters search={search} serviceKey={serviceKey} status={status} />
+        <ActiveFilters clientId={clientId} search={search} status={status} />
         <UsersTable users={users.items} />
         <PaginationControls currentQuery={currentQuery} users={users} />
       </section>

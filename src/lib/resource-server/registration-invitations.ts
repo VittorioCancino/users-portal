@@ -3,8 +3,8 @@ import "server-only";
 import { ResourceServerRequestError } from "@/lib/resource-server/me";
 
 export type RegistrationInvitationService = {
+  clientId: string;
   id: string;
-  key: string;
   name: string;
   type: string;
 };
@@ -189,8 +189,8 @@ function toService(value: unknown): RegistrationInvitationService {
   }
 
   return {
+    clientId: readString(value, "clientId"),
     id: readString(value, "id"),
-    key: readString(value, "key"),
     name: readString(value, "name"),
     type: readString(value, "type"),
   };
@@ -264,14 +264,14 @@ function toPagination(value: unknown): RegistrationInvitationPagination {
   };
 }
 
-function buildInvitationPath(serviceKey: string, invitationId?: string): string {
-  const basePath = `/services/${encodeURIComponent(serviceKey)}/user-registration-invitations`;
+function buildInvitationPath(clientId: string, invitationId?: string): string {
+  const basePath = `/services/${encodeURIComponent(clientId)}/user-registration-invitations`;
   return invitationId ? `${basePath}/${encodeURIComponent(invitationId)}` : basePath;
 }
 
 export async function listRegistrationInvitations(
   accessToken: string,
-  serviceKey: string,
+  clientId: string,
   input: ListRegistrationInvitationsInput = {},
 ): Promise<RegistrationInvitationList> {
   const params = new URLSearchParams();
@@ -282,7 +282,7 @@ export async function listRegistrationInvitations(
   if (input.status?.trim()) params.set("status", input.status.trim());
 
   const payload = await resourceServerJson(
-    `${buildInvitationPath(serviceKey)}?${params.toString()}`,
+    `${buildInvitationPath(clientId)}?${params.toString()}`,
     accessToken,
   );
   const items = payload.items;
@@ -302,11 +302,11 @@ export async function listRegistrationInvitations(
 
 export async function getRegistrationInvitation(
   accessToken: string,
-  serviceKey: string,
+  clientId: string,
   invitationId: string,
 ): Promise<RegistrationInvitation> {
   const payload = await resourceServerJson(
-    buildInvitationPath(serviceKey, invitationId),
+    buildInvitationPath(clientId, invitationId),
     accessToken,
   );
 
@@ -315,10 +315,10 @@ export async function getRegistrationInvitation(
 
 export async function createRegistrationInvitation(
   accessToken: string,
-  serviceKey: string,
+  clientId: string,
 ): Promise<RegistrationInvitation> {
   const payload = await resourceServerJson(
-    buildInvitationPath(serviceKey),
+    buildInvitationPath(clientId),
     accessToken,
     { method: "POST" },
   );
@@ -328,11 +328,11 @@ export async function createRegistrationInvitation(
 
 export async function activateRegistrationInvitation(
   accessToken: string,
-  serviceKey: string,
+  clientId: string,
   invitationId: string,
 ): Promise<RegistrationInvitation> {
   const payload = await resourceServerJson(
-    `${buildInvitationPath(serviceKey, invitationId)}/activate`,
+    `${buildInvitationPath(clientId, invitationId)}/activate`,
     accessToken,
     { method: "POST" },
   );
@@ -342,11 +342,11 @@ export async function activateRegistrationInvitation(
 
 export async function deleteRegistrationInvitation(
   accessToken: string,
-  serviceKey: string,
+  clientId: string,
   invitationId: string,
 ): Promise<void> {
   await resourceServerRequest(
-    buildInvitationPath(serviceKey, invitationId),
+    buildInvitationPath(clientId, invitationId),
     accessToken,
     { method: "DELETE" },
   );

@@ -9,7 +9,7 @@ import {
   type RegistrationInvitation,
 } from "@/lib/resource-server/registration-invitations";
 import {
-  getUserPortalServiceKey,
+  getUserPortalClientId,
   ResourceServerRequestError,
 } from "@/lib/resource-server/me";
 
@@ -74,7 +74,7 @@ function SummaryPanel({ invitation }: { invitation: RegistrationInvitation }) {
   return (
     <section className="grid gap-4 rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
       <DetailItem label="Status" value={<StatusBadge status={invitation.status} />} />
-      <DetailItem label="Service" value={`${invitation.service.name} (${invitation.service.key})`} />
+      <DetailItem label="Service" value={`${invitation.service.name} (${invitation.service.clientId})`} />
       <DetailItem label="Created" value={formatDate(invitation.createdAt)} />
       <DetailItem
         label="Created By"
@@ -225,13 +225,13 @@ export default async function RegistrationTokenDetailPage({
   const query = await searchParams;
   const notice = firstParam(query.notice).trim();
   const pageError = firstParam(query.error).trim();
-  const serviceKey = getUserPortalServiceKey();
+  const clientId = getUserPortalClientId();
   let invitation: RegistrationInvitation;
 
   try {
     invitation = await getRegistrationInvitation(
       context.accessToken,
-      serviceKey,
+      clientId,
       invitationId,
     );
   } catch (error) {

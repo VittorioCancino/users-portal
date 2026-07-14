@@ -1,6 +1,6 @@
 import "server-only";
 
-const DEFAULT_USER_PORTAL_SERVICE_KEY = "user-portal";
+const DEFAULT_USER_PORTAL_CLIENT_ID = "user-portal";
 
 export type UserMeProfile = {
   email: string;
@@ -12,7 +12,7 @@ export type UserMeProfile = {
 export type UserMeServiceRoles = {
   roles: string[];
   service: {
-    key: string;
+    clientId: string;
     name: string;
   };
   subject: string;
@@ -114,8 +114,8 @@ async function resourceServerFetch(
   return payload;
 }
 
-export function getUserPortalServiceKey(): string {
-  return getOptionalEnv("USER_PORTAL_SERVICE_KEY") ?? DEFAULT_USER_PORTAL_SERVICE_KEY;
+export function getUserPortalClientId(): string {
+  return getOptionalEnv("USER_PORTAL_HYDRA_ID") ?? DEFAULT_USER_PORTAL_CLIENT_ID;
 }
 
 export async function getOwnProfile(accessToken: string): Promise<UserMeProfile> {
@@ -131,10 +131,10 @@ export async function getOwnProfile(accessToken: string): Promise<UserMeProfile>
 
 export async function getOwnServiceRoles(
   accessToken: string,
-  serviceKey = getUserPortalServiceKey(),
+  clientId = getUserPortalClientId(),
 ): Promise<UserMeServiceRoles> {
   const payload = await resourceServerFetch(
-    `/users/me/services/${encodeURIComponent(serviceKey)}/roles`,
+    `/users/me/services/${encodeURIComponent(clientId)}/roles`,
     accessToken,
   );
   const service = payload.service;
@@ -150,7 +150,7 @@ export async function getOwnServiceRoles(
   return {
     roles: roles.filter((role): role is string => typeof role === "string"),
     service: {
-      key: readString(service, "key"),
+      clientId: readString(service, "clientId"),
       name: readString(service, "name"),
     },
     subject: readString(payload, "subject"),

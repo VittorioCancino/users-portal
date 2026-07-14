@@ -11,7 +11,7 @@ import {
   type RegistrationInvitation,
 } from "@/lib/resource-server/registration-invitations";
 import {
-  getUserPortalServiceKey,
+  getUserPortalClientId,
   ResourceServerRequestError,
 } from "@/lib/resource-server/me";
 
@@ -22,10 +22,10 @@ export type CreateTokenState = {
   invitation?: RegistrationInvitation;
 };
 
-function getCreateTokenErrorMessage(error: unknown, serviceKey: string): string {
+function getCreateTokenErrorMessage(error: unknown, clientId: string): string {
   if (error instanceof ResourceServerRequestError) {
     if (error.status === 403) {
-      return `You need admin access for ${serviceKey} and the user-registration.invitations.write scope to create registration tokens.`;
+      return `You need admin access for ${clientId} and the user-registration.invitations.write scope to create registration tokens.`;
     }
 
     return error.message;
@@ -36,13 +36,13 @@ function getCreateTokenErrorMessage(error: unknown, serviceKey: string): string 
 
 function getTokenActionErrorMessage(
   error: unknown,
-  serviceKey: string,
+  clientId: string,
   scope: string,
   fallback: string,
 ): string {
   if (error instanceof ResourceServerRequestError) {
     if (error.status === 403) {
-      return `You need admin access for ${serviceKey} and the ${scope} scope.`;
+      return `You need admin access for ${clientId} and the ${scope} scope.`;
     }
 
     if (error.status === 404) {
@@ -85,12 +85,12 @@ export async function createRegistrationToken(
     return { error: context.error };
   }
 
-  const serviceKey = getUserPortalServiceKey();
+  const clientId = getUserPortalClientId();
 
   try {
     const invitation = await createRegistrationInvitation(
       context.accessToken,
-      serviceKey,
+      clientId,
     );
 
     revalidatePath(REGISTRATION_TOKENS_PATH);
@@ -98,7 +98,7 @@ export async function createRegistrationToken(
     return { invitation };
   } catch (error) {
     console.error("Unable to create registration token", error);
-    return { error: getCreateTokenErrorMessage(error, serviceKey) };
+    return { error: getCreateTokenErrorMessage(error, clientId) };
   }
 }
 
@@ -111,12 +111,12 @@ export async function approveRegistrationToken(formData: FormData): Promise<void
     redirectWithParams(detailPath, { error: context.error });
   }
 
-  const serviceKey = getUserPortalServiceKey();
+  const clientId = getUserPortalClientId();
 
   try {
     await activateRegistrationInvitation(
       context.accessToken,
-      serviceKey,
+      clientId,
       invitationId,
     );
   } catch (error) {
@@ -124,7 +124,7 @@ export async function approveRegistrationToken(formData: FormData): Promise<void
     redirectWithParams(detailPath, {
       error: getTokenActionErrorMessage(
         error,
-        serviceKey,
+        clientId,
         "user-registration.invitations.approve",
         "Unable to approve this registration right now.",
       ),
@@ -145,12 +145,12 @@ export async function revokeRegistrationToken(formData: FormData): Promise<void>
     redirectWithParams(detailPath, { error: context.error });
   }
 
-  const serviceKey = getUserPortalServiceKey();
+  const clientId = getUserPortalClientId();
 
   try {
     await deleteRegistrationInvitation(
       context.accessToken,
-      serviceKey,
+      clientId,
       invitationId,
     );
   } catch (error) {
@@ -158,7 +158,7 @@ export async function revokeRegistrationToken(formData: FormData): Promise<void>
     redirectWithParams(detailPath, {
       error: getTokenActionErrorMessage(
         error,
-        serviceKey,
+        clientId,
         "user-registration.invitations.delete",
         "Unable to delete this registration token right now.",
       ),

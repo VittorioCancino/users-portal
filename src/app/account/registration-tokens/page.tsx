@@ -10,7 +10,7 @@ import {
   type RegistrationInvitationList,
 } from "@/lib/resource-server/registration-invitations";
 import {
-  getUserPortalServiceKey,
+  getUserPortalClientId,
   ResourceServerRequestError,
 } from "@/lib/resource-server/me";
 
@@ -453,11 +453,11 @@ export default async function RegistrationTokensPage({
     ...(status ? { status } : {}),
     ...(createdBy === "me" ? { createdBy } : {}),
   };
-  const serviceKey = getUserPortalServiceKey();
+  const clientId = getUserPortalClientId();
   let invitations: RegistrationInvitationList;
 
   try {
-    invitations = await listRegistrationInvitations(context.accessToken, serviceKey, {
+    invitations = await listRegistrationInvitations(context.accessToken, clientId, {
       createdBy,
       page,
       pageSize,
@@ -481,7 +481,7 @@ export default async function RegistrationTokensPage({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
-                {serviceKey} Tokens
+                {clientId} Tokens
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
                 Registration workflow
