@@ -31,37 +31,41 @@ export default async function MaintainerAccountPage() {
   }
 
   return (
-    <main className="min-h-dvh bg-portal-background bg-[radial-gradient(circle_at_50%_-10%,rgba(57,190,248,0.18),transparent_32rem),linear-gradient(180deg,#091a30_0%,#020617_56%,#020617_100%)] px-5 py-8 text-portal-ink sm:px-8 sm:py-10">
-      <section className="mx-auto grid w-full max-w-6xl gap-8">
-        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card/90 p-6 shadow-[0_2rem_5rem_rgba(2,6,23,0.32)] backdrop-blur-md sm:p-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+    <main className="min-h-dvh bg-portal-background bg-[radial-gradient(circle_at_50%_-10%,rgba(57,190,248,0.18),transparent_32rem),radial-gradient(circle_at_50%_110%,rgba(57,190,248,0.22),transparent_34rem),linear-gradient(180deg,#091a30_0%,#020617_56%,#020617_100%)] px-5 py-8 text-portal-ink sm:px-8 sm:py-10">
+      <section className="mx-auto grid w-full max-w-6xl gap-4 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-2">
+        <header className="flex min-h-[30rem] flex-col rounded-[2rem] border border-portal-card-border bg-portal-card/90 p-6 shadow-[0_2rem_5rem_rgba(2,6,23,0.32)] backdrop-blur-md sm:p-8 lg:h-full lg:min-h-0 lg:-translate-x-4 lg:p-10 xl:p-12">
+          <div className="flex justify-end">
+            <SignOutForm maintainer />
+          </div>
+
+          <div className="flex flex-1 flex-col justify-center py-10 lg:py-12">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-yellow">
+              <p className="text-base font-bold uppercase tracking-[0.18em] text-portal-yellow sm:text-lg">
                 Service Maintainer
               </p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-portal-ink sm:text-5xl">
+              <h1 className="mt-6 max-w-[11ch] text-5xl font-semibold leading-[0.98] tracking-[-0.05em] text-portal-ink sm:text-6xl lg:text-7xl">
                 Maintainer workspace
               </h1>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-portal-muted sm:text-base">
+              <p className="mt-8 max-w-xl text-sm leading-7 text-portal-muted sm:text-base">
                 Logged in as a user-portal service maintainer. Use this
                 bootstrap workspace to create users and assign the first portal
                 administrators.
               </p>
-              <p className="mt-4 inline-flex rounded-full border border-portal-input-border bg-portal-input px-3 py-1.5 text-xs font-semibold text-portal-muted">
-                {context.user.email || context.user.name || context.user.id}
-              </p>
             </div>
-            <SignOutForm maintainer />
           </div>
+
+          <p className="inline-flex shrink-0 rounded-full border border-portal-input-border bg-portal-input px-3 py-1.5 text-xs font-semibold text-portal-muted">
+            {context.user.email || context.user.name || context.user.id}
+          </p>
         </header>
 
-        <section className="grid gap-4 md:grid-cols-2">
+        <section className="grid gap-4 lg:h-full lg:min-h-0 lg:w-[88%] lg:justify-self-center lg:grid-rows-2">
           {menuItems.map((item) => {
             const Icon = item.icon;
 
             return (
               <Link
-                className="group flex min-h-[16rem] flex-col rounded-[2rem] border border-portal-card-border bg-portal-card/90 p-6 shadow-[0_1rem_2.5rem_rgba(2,6,23,0.2)] backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-portal-primary hover:bg-portal-background-highlight hover:shadow-[0_1.5rem_3rem_rgba(57,190,248,0.16)] sm:p-8"
+                className="group flex min-h-[20rem] flex-col rounded-[2rem] border border-portal-card-border bg-portal-card/90 p-6 shadow-[0_1rem_2.5rem_rgba(2,6,23,0.2)] backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-portal-primary hover:bg-portal-background-highlight hover:shadow-[0_1.5rem_3rem_rgba(57,190,248,0.16)] sm:p-8 md:min-h-[22rem] lg:h-full lg:min-h-0"
                 href={item.href}
                 key={item.href}
               >
