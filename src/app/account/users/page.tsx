@@ -51,10 +51,10 @@ function buildUsersHref(
 
 function StatusBadge({ status }: { status: string }) {
   const className = {
-    ACTIVE: "bg-emerald-50 text-emerald-700",
-    DISABLED: "bg-rose-50 text-rose-700",
-    PENDING: "bg-amber-50 text-amber-700",
-  }[status] ?? "bg-slate-100 text-slate-600";
+    ACTIVE: "border border-portal-input-border bg-portal-background-highlight text-portal-primary",
+    DISABLED: "border border-portal-warning-border bg-portal-warning-background text-portal-warning-text",
+    PENDING: "border border-portal-warning-border bg-portal-warning-background text-portal-warning-text",
+  }[status] ?? "bg-portal-input text-portal-muted";
 
   return (
     <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${className}`}>
@@ -66,24 +66,24 @@ function StatusBadge({ status }: { status: string }) {
 function DirectoryStats({ users }: { users: ResourceUserList }) {
   return (
     <div className="grid gap-3 sm:grid-cols-3">
-      <div className="rounded-[1.25rem] border border-portal-line bg-portal-mist p-4">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-portal-blue">
+      <div className="rounded-[1.25rem] border border-portal-input-border bg-portal-input p-4">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-portal-primary">
           Total Users
         </p>
         <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
           {users.pagination.totalItems}
         </p>
       </div>
-      <div className="rounded-[1.25rem] border border-portal-line bg-portal-mist p-4">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-portal-blue">
+      <div className="rounded-[1.25rem] border border-portal-input-border bg-portal-input p-4">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-portal-primary">
           Current Page
         </p>
         <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
           {users.pagination.page}/{Math.max(users.pagination.totalPages, 1)}
         </p>
       </div>
-      <div className="rounded-[1.25rem] border border-portal-line bg-portal-mist p-4">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-portal-blue">
+      <div className="rounded-[1.25rem] border border-portal-input-border bg-portal-input p-4">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-portal-primary">
           Rows
         </p>
         <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -117,8 +117,8 @@ function StatusShortcuts({
           <Link
             className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
               active
-                ? "border-portal-blue bg-portal-blue text-white"
-                : "border-portal-line bg-white text-portal-muted hover:border-portal-blue hover:text-portal-blue"
+                ? "border-portal-primary bg-portal-primary text-portal-ink"
+                : "border-portal-card-border bg-portal-card text-portal-muted hover:border-portal-primary hover:text-portal-primary"
             }`}
             href={buildUsersHref(currentQuery, { page: 1, status: item.value })}
             key={item.label}
@@ -155,13 +155,13 @@ function ActiveFilters({
       <span className="text-portal-muted">Filters:</span>
       {filters.map((filter) => (
         <span
-          className="rounded-full border border-portal-line bg-white px-2.5 py-1 text-xs font-semibold text-portal-muted"
+          className="rounded-full border border-portal-card-border bg-portal-card px-2.5 py-1 text-xs font-semibold text-portal-muted"
           key={filter}
         >
           {filter}
         </span>
       ))}
-      <Link className="text-xs font-semibold text-portal-blue hover:text-portal-ink" href="/account/users">
+      <Link className="text-xs font-semibold text-portal-primary hover:text-portal-ink" href="/account/users">
         Clear all
       </Link>
     </div>
@@ -177,7 +177,7 @@ function ServiceList({ services }: { services: ResourceUserService[] }) {
     <div className="flex max-w-xl flex-wrap gap-2">
       {services.map((service) => (
         <span
-          className="rounded-full border border-portal-line bg-portal-mist px-2.5 py-1 text-xs font-medium text-portal-muted"
+          className="rounded-full border border-portal-input-border bg-portal-input px-2.5 py-1 text-xs font-medium text-portal-muted"
           key={service.id}
           title={getServiceLabel(service)}
         >
@@ -192,17 +192,17 @@ function ServiceList({ services }: { services: ResourceUserService[] }) {
 function UsersTable({ users }: { users: ResourceUserSummary[] }) {
   if (users.length === 0) {
     return (
-      <div className="rounded-[1.5rem] border border-dashed border-portal-line bg-portal-mist p-8 text-center text-sm text-portal-muted">
+      <div className="rounded-[1.5rem] border border-dashed border-portal-input-border bg-portal-input p-8 text-center text-sm text-portal-muted">
         No users match the selected filters.
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-[1.5rem] border border-portal-line bg-white">
+    <div className="overflow-hidden rounded-[1.5rem] border border-portal-card-border bg-portal-card">
       <div className="overflow-x-auto">
         <table className="min-w-full border-separate border-spacing-0 text-left text-sm">
-          <thead className="bg-portal-mist text-xs uppercase tracking-[0.16em] text-portal-muted">
+          <thead className="bg-portal-input text-xs uppercase tracking-[0.16em] text-portal-muted">
             <tr>
               <th className="px-5 py-4 font-bold">User</th>
               <th className="px-5 py-4 font-bold">Status</th>
@@ -210,7 +210,7 @@ function UsersTable({ users }: { users: ResourceUserSummary[] }) {
               <th className="px-5 py-4 text-right font-bold">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-portal-line">
+          <tbody className="divide-y divide-portal-card-border">
             {users.map((user) => (
               <tr className="align-top" key={user.id}>
                 <td className="px-5 py-4">
@@ -229,7 +229,7 @@ function UsersTable({ users }: { users: ResourceUserSummary[] }) {
                 <td className="px-5 py-4 text-right">
                   <Link
                     aria-label={`View ${user.name}`}
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-portal-line bg-white text-portal-blue transition hover:border-portal-blue hover:bg-portal-mist"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-portal-card-border bg-portal-card text-portal-primary transition hover:border-portal-primary hover:bg-portal-input"
                     href={`/account/users/${encodeURIComponent(user.id)}`}
                     title="View user"
                   >
@@ -257,12 +257,12 @@ function UsersFilters({
   status: string;
 }) {
   return (
-    <form className="grid gap-3 rounded-[1.5rem] border border-portal-line bg-portal-mist p-4 md:grid-cols-[1fr_auto_auto_auto]" method="get">
+    <form className="grid gap-3 rounded-[1.5rem] border border-portal-input-border bg-portal-input p-4 md:grid-cols-[1fr_auto_auto_auto]" method="get">
       <input name="page" type="hidden" value="1" />
       <label className="grid gap-2 text-sm font-semibold text-portal-ink">
         Search
         <input
-          className="rounded-2xl border border-portal-line bg-white px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-blue"
+          className="rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-primary focus:bg-portal-input-active"
           defaultValue={search}
           name="search"
           placeholder="Name, email, or subject"
@@ -272,7 +272,7 @@ function UsersFilters({
       <label className="grid gap-2 text-sm font-semibold text-portal-ink">
         Status
         <select
-          className="rounded-2xl border border-portal-line bg-white px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-blue"
+          className="rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-primary focus:bg-portal-input-active"
           defaultValue={status}
           name="status"
         >
@@ -285,7 +285,7 @@ function UsersFilters({
       <label className="grid gap-2 text-sm font-semibold text-portal-ink">
         Service Client ID
         <input
-          className="rounded-2xl border border-portal-line bg-white px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-blue"
+          className="rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-primary focus:bg-portal-input-active"
           defaultValue={clientId}
           name="clientId"
           placeholder="user-portal"
@@ -295,7 +295,7 @@ function UsersFilters({
       <label className="grid gap-2 text-sm font-semibold text-portal-ink">
         Rows
         <select
-          className="rounded-2xl border border-portal-line bg-white px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-blue"
+          className="rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3 text-sm font-normal text-portal-ink outline-none transition focus:border-portal-primary focus:bg-portal-input-active"
           defaultValue={String(pageSize)}
           name="pageSize"
         >
@@ -306,13 +306,13 @@ function UsersFilters({
       </label>
       <div className="flex flex-col gap-2 md:col-span-4 md:flex-row md:justify-end">
         <Link
-          className="rounded-2xl border border-portal-line bg-white px-5 py-3 text-center text-sm font-semibold text-portal-ink transition hover:border-portal-blue hover:text-portal-blue"
+          className="rounded-2xl border border-portal-card-border bg-portal-card px-5 py-3 text-center text-sm font-semibold text-portal-ink transition hover:border-portal-primary hover:text-portal-primary"
           href="/account/users"
         >
           Reset
         </Link>
         <button
-          className="w-full rounded-2xl bg-portal-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-portal-blue md:w-auto"
+          className="w-full rounded-2xl bg-portal-primary px-5 py-3 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus md:w-auto"
           type="submit"
         >
           Apply Filters
@@ -341,10 +341,10 @@ function PaginationControls({
       <div className="flex gap-2">
         <Link
           aria-disabled={page <= 1}
-          className={`rounded-2xl border border-portal-line px-4 py-2 font-semibold transition ${
+          className={`rounded-2xl border border-portal-card-border px-4 py-2 font-semibold transition ${
             page <= 1
               ? "pointer-events-none text-portal-muted/40"
-              : "text-portal-ink hover:border-portal-blue hover:text-portal-blue"
+              : "text-portal-ink hover:border-portal-primary hover:text-portal-primary"
           }`}
           href={previousHref}
         >
@@ -352,10 +352,10 @@ function PaginationControls({
         </Link>
         <Link
           aria-disabled={page >= totalPages}
-          className={`rounded-2xl border border-portal-line px-4 py-2 font-semibold transition ${
+          className={`rounded-2xl border border-portal-card-border px-4 py-2 font-semibold transition ${
             page >= totalPages
               ? "pointer-events-none text-portal-muted/40"
-              : "text-portal-ink hover:border-portal-blue hover:text-portal-blue"
+              : "text-portal-ink hover:border-portal-primary hover:text-portal-primary"
           }`}
           href={nextHref}
         >
@@ -420,10 +420,10 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
       description="Browse user accounts, filter by service membership, and open a full profile to inspect roles and lab services."
       title="User directory"
     >
-      <section className="grid gap-5 rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:p-8">
+      <section className="grid gap-5 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
               Users
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -431,7 +431,7 @@ export default async function UsersPage({ searchParams }: UsersPageProps) {
             </h2>
           </div>
           <Link
-            className="rounded-2xl border border-portal-line px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-blue hover:text-portal-blue"
+            className="rounded-2xl border border-portal-card-border px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-primary hover:text-portal-primary"
             href="/account"
           >
             Back to Menu

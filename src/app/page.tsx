@@ -19,12 +19,12 @@ export default function HomePage() {
 
   return (
     <main className="grid min-h-dvh place-items-center px-5 py-8 sm:px-8 sm:py-10">
-      <section className="w-full max-w-[38rem] rounded-[2rem] border border-portal-line bg-white p-6 text-center shadow-[0_2rem_5rem_rgba(37,99,235,0.10)] sm:p-10">
-        <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-portal-ink text-sm font-black tracking-[-0.08em] text-white">
+      <section className="w-full max-w-[38rem] rounded-[2rem] border border-portal-card-border bg-portal-card p-6 text-center shadow-[0_2rem_5rem_rgba(57,190,248,0.10)] sm:p-10">
+        <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-portal-primary text-sm font-black tracking-[-0.08em] text-portal-ink">
           UP
         </div>
 
-        <p className="mt-8 text-xs font-bold uppercase tracking-[0.24em] text-portal-blue">
+        <p className="mt-8 text-xs font-bold uppercase tracking-[0.24em] text-portal-primary">
           Service Maintainer
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-portal-ink sm:text-5xl">
@@ -38,7 +38,7 @@ export default function HomePage() {
 
         <form action={loginAsMaintainer} className="mt-9">
           <button
-            className="w-full rounded-2xl bg-portal-ink px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-portal-blue"
+            className="w-full rounded-2xl bg-portal-primary px-5 py-3.5 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus"
             type="submit"
           >
             Login as service maintainer
@@ -51,7 +51,7 @@ export default function HomePage() {
         </p>
 
         <Link
-          className="mt-6 inline-flex text-sm font-semibold text-portal-blue transition hover:text-portal-ink"
+          className="mt-6 inline-flex text-sm font-semibold text-portal-primary transition hover:text-portal-ink"
           href="/login"
         >
           User or administrator login

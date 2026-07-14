@@ -16,10 +16,10 @@ type UserDetailPageProps = {
 
 function StatusBadge({ status }: { status: string }) {
   const className = {
-    ACTIVE: "bg-emerald-50 text-emerald-700",
-    DISABLED: "bg-rose-50 text-rose-700",
-    PENDING: "bg-amber-50 text-amber-700",
-  }[status] ?? "bg-slate-100 text-slate-600";
+    ACTIVE: "border border-portal-input-border bg-portal-background-highlight text-portal-primary",
+    DISABLED: "border border-portal-warning-border bg-portal-warning-background text-portal-warning-text",
+    PENDING: "border border-portal-warning-border bg-portal-warning-background text-portal-warning-text",
+  }[status] ?? "bg-portal-input text-portal-muted";
 
   return (
     <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${className}`}>
@@ -37,7 +37,7 @@ function RoleTags({ roles }: { roles: string[] }) {
     <div className="flex flex-wrap gap-2">
       {roles.map((role) => (
         <span
-          className="rounded-full border border-portal-line bg-portal-mist px-2.5 py-1 text-xs font-semibold text-portal-muted"
+          className="rounded-full border border-portal-input-border bg-portal-input px-2.5 py-1 text-xs font-semibold text-portal-muted"
           key={role}
         >
           {role}
@@ -49,7 +49,7 @@ function RoleTags({ roles }: { roles: string[] }) {
 
 function UserSummaryPanel({ user }: { user: ResourceUserDetail }) {
   return (
-    <section className="grid gap-4 rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
+    <section className="grid gap-4 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
       <div>
         <p className="text-sm font-semibold text-portal-ink">Name</p>
         <p className="mt-1 text-sm text-portal-muted">{user.name}</p>
@@ -76,7 +76,7 @@ function LaboratoryPanel({ service }: { service: ResourceUserService }) {
   if (!lab) return null;
 
   return (
-    <div className="mt-4 rounded-2xl border border-portal-line bg-portal-mist p-4 text-sm">
+    <div className="mt-4 rounded-2xl border border-portal-input-border bg-portal-input p-4 text-sm">
       <p className="font-semibold text-portal-ink">Laboratory</p>
       <dl className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
@@ -115,7 +115,7 @@ function LaboratoryPanel({ service }: { service: ResourceUserService }) {
 function ServicesPanel({ services }: { services: ResourceUserService[] }) {
   if (services.length === 0) {
     return (
-      <section className="rounded-[2rem] border border-dashed border-portal-line bg-portal-mist p-8 text-center text-sm text-portal-muted">
+      <section className="rounded-[2rem] border border-dashed border-portal-input-border bg-portal-input p-8 text-center text-sm text-portal-muted">
         This user has no service memberships.
       </section>
     );
@@ -125,12 +125,12 @@ function ServicesPanel({ services }: { services: ResourceUserService[] }) {
     <section className="grid gap-4 md:grid-cols-2">
       {services.map((service) => (
         <article
-          className="rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm"
+          className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm"
           key={service.id}
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-portal-blue">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-portal-primary">
                 {service.type}
               </p>
               <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -189,7 +189,7 @@ export default async function UserDetailPage({ params }: UserDetailPageProps) {
       <div className="grid gap-6">
         <div className="flex justify-start">
           <Link
-            className="rounded-2xl border border-portal-line bg-white px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-blue hover:text-portal-blue"
+            className="rounded-2xl border border-portal-card-border bg-portal-card px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-primary hover:text-portal-primary"
             href="/account/users"
           >
             Back to Users

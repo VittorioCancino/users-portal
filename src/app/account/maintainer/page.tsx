@@ -31,12 +31,12 @@ export default async function MaintainerAccountPage() {
   }
 
   return (
-    <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
+    <main className="min-h-dvh bg-portal-background bg-[radial-gradient(circle_at_50%_-10%,rgba(57,190,248,0.18),transparent_32rem),linear-gradient(180deg,#091a30_0%,#020617_56%,#020617_100%)] px-5 py-8 text-portal-ink sm:px-8 sm:py-10">
       <section className="mx-auto grid w-full max-w-6xl gap-8">
-        <header className="rounded-[2rem] border border-portal-line bg-white p-6 shadow-[0_2rem_5rem_rgba(37,99,235,0.12)] sm:p-8">
+        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card/90 p-6 shadow-[0_2rem_5rem_rgba(2,6,23,0.32)] backdrop-blur-md sm:p-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-yellow">
                 Service Maintainer
               </p>
               <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-portal-ink sm:text-5xl">
@@ -47,11 +47,11 @@ export default async function MaintainerAccountPage() {
                 bootstrap workspace to create users and assign the first portal
                 administrators.
               </p>
-              <p className="mt-4 inline-flex rounded-full border border-portal-line bg-portal-mist px-3 py-1.5 text-xs font-semibold text-portal-muted">
+              <p className="mt-4 inline-flex rounded-full border border-portal-input-border bg-portal-input px-3 py-1.5 text-xs font-semibold text-portal-muted">
                 {context.user.email || context.user.name || context.user.id}
               </p>
             </div>
-            <SignOutForm />
+            <SignOutForm maintainer />
           </div>
         </header>
 
@@ -61,27 +61,27 @@ export default async function MaintainerAccountPage() {
 
             return (
               <Link
-                className="group flex min-h-[16rem] flex-col rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm transition hover:border-portal-blue hover:shadow-[0_1rem_2.5rem_rgba(37,99,235,0.10)] sm:p-8"
+                className="group flex min-h-[16rem] flex-col rounded-[2rem] border border-portal-card-border bg-portal-card/90 p-6 shadow-[0_1rem_2.5rem_rgba(2,6,23,0.2)] backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-portal-primary hover:bg-portal-background-highlight hover:shadow-[0_1.5rem_3rem_rgba(57,190,248,0.16)] sm:p-8"
                 href={item.href}
                 key={item.href}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
                       {item.label}
                     </p>
                     <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
                       {item.title}
                     </h2>
                   </div>
-                  <span className="grid size-12 place-items-center rounded-2xl bg-portal-mist text-portal-blue transition group-hover:bg-portal-blue group-hover:text-white">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-portal-input text-portal-primary transition group-hover:bg-portal-primary group-hover:text-portal-background">
                     <Icon aria-hidden="true" className="size-6" strokeWidth={1.8} />
                   </span>
                 </div>
                 <p className="mt-5 text-sm leading-7 text-portal-muted">
                   {item.description}
                 </p>
-                <span className="mt-auto pt-6 text-sm font-semibold text-portal-blue transition group-hover:text-portal-ink">
+                <span className="mt-auto pt-6 text-sm font-semibold text-portal-primary transition group-hover:text-portal-ink">
                   Open workflow
                 </span>
               </Link>

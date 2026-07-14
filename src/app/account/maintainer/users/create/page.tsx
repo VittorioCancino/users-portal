@@ -15,8 +15,8 @@ function firstParam(value: string | string[] | undefined): string {
 
 function NoticeBanner({ message, tone }: { message: string; tone: "error" | "success" }) {
   const className = tone === "error"
-    ? "bg-rose-50 text-rose-700"
-    : "bg-emerald-50 text-emerald-700";
+    ? "border border-portal-warning-border bg-portal-warning-background text-portal-warning-text"
+    : "border border-portal-input-border bg-portal-background-highlight text-portal-primary";
 
   return (
     <p className={`rounded-2xl p-4 text-sm leading-7 ${className}`} role="status">
@@ -41,10 +41,10 @@ export default async function CreateMaintainerUserPage({
   return (
     <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
       <section className="mx-auto grid w-full max-w-4xl gap-8">
-        <header className="rounded-[2rem] border border-portal-line bg-white p-6 shadow-[0_2rem_5rem_rgba(37,99,235,0.12)] sm:p-8">
+        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(57,190,248,0.12)] sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
                 Maintainer Users
               </p>
               <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-portal-ink sm:text-5xl">
@@ -60,10 +60,10 @@ export default async function CreateMaintainerUserPage({
           </div>
         </header>
 
-        <section className="grid gap-5 rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:p-8">
+        <section className="grid gap-5 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:p-8">
           <div className="flex justify-start">
             <Link
-              className="rounded-2xl border border-portal-line bg-white px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-blue hover:text-portal-blue"
+              className="rounded-2xl border border-portal-card-border bg-portal-card px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-primary hover:text-portal-primary"
               href="/account/maintainer"
             >
               Back to Maintainer Menu
@@ -78,7 +78,7 @@ export default async function CreateMaintainerUserPage({
               <span className="text-sm font-medium text-portal-ink">Full name</span>
               <input
                 autoComplete="name"
-                className="w-full rounded-2xl border border-portal-line bg-portal-mist px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-muted/55 focus:border-portal-blue focus:ring-4 focus:ring-portal-line"
+                className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
                 name="name"
                 placeholder="Names and surnames"
                 required
@@ -89,7 +89,7 @@ export default async function CreateMaintainerUserPage({
               <span className="text-sm font-medium text-portal-ink">Email</span>
               <input
                 autoComplete="email"
-                className="w-full rounded-2xl border border-portal-line bg-portal-mist px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-muted/55 focus:border-portal-blue focus:ring-4 focus:ring-portal-line"
+                className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
                 name="email"
                 placeholder="name@example.com"
                 required
@@ -100,7 +100,7 @@ export default async function CreateMaintainerUserPage({
               <span className="text-sm font-medium text-portal-ink">Password</span>
               <input
                 autoComplete="new-password"
-                className="w-full rounded-2xl border border-portal-line bg-portal-mist px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-muted/55 focus:border-portal-blue focus:ring-4 focus:ring-portal-line"
+                className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
                 minLength={8}
                 name="password"
                 placeholder="8+ characters, number, symbol"
@@ -109,7 +109,7 @@ export default async function CreateMaintainerUserPage({
               />
             </label>
             <button
-              className="rounded-2xl bg-portal-ink px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-portal-blue"
+              className="rounded-2xl bg-portal-primary px-5 py-3.5 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus"
               type="submit"
             >
               Create User

@@ -37,10 +37,10 @@ function formatDate(value: string | null): string {
 
 function StatusBadge({ status }: { status: string }) {
   const className = {
-    APPROVED: "bg-emerald-50 text-emerald-700",
-    CLAIMED: "bg-amber-50 text-amber-700",
-    OPEN: "bg-blue-50 text-blue-700",
-  }[status] ?? "bg-slate-100 text-slate-600";
+    APPROVED: "border border-portal-input-border bg-portal-background-highlight text-portal-primary",
+    CLAIMED: "border border-portal-warning-border bg-portal-warning-background text-portal-warning-text",
+    OPEN: "border border-portal-input-border bg-portal-background-highlight text-portal-primary",
+  }[status] ?? "bg-portal-input text-portal-muted";
 
   return (
     <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${className}`}>
@@ -51,8 +51,8 @@ function StatusBadge({ status }: { status: string }) {
 
 function NoticeBanner({ message, tone }: { message: string; tone: "error" | "success" }) {
   const className = tone === "error"
-    ? "bg-rose-50 text-rose-700"
-    : "bg-emerald-50 text-emerald-700";
+    ? "border border-portal-warning-border bg-portal-warning-background text-portal-warning-text"
+    : "border border-portal-input-border bg-portal-background-highlight text-portal-primary";
 
   return (
     <p className={`rounded-2xl p-4 text-sm leading-7 ${className}`} role="status">
@@ -72,7 +72,7 @@ function DetailItem({ label, value }: { label: string; value: React.ReactNode })
 
 function SummaryPanel({ invitation }: { invitation: RegistrationInvitation }) {
   return (
-    <section className="grid gap-4 rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
+    <section className="grid gap-4 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
       <DetailItem label="Status" value={<StatusBadge status={invitation.status} />} />
       <DetailItem label="Service" value={`${invitation.service.name} (${invitation.service.clientId})`} />
       <DetailItem label="Created" value={formatDate(invitation.createdAt)} />
@@ -86,8 +86,8 @@ function SummaryPanel({ invitation }: { invitation: RegistrationInvitation }) {
 
 function CodePanel({ invitation }: { invitation: RegistrationInvitation }) {
   return (
-    <section className="rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+    <section className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:p-8">
+      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
         Registration Code
       </p>
       <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -97,11 +97,11 @@ function CodePanel({ invitation }: { invitation: RegistrationInvitation }) {
         This code is hidden by default. Reveal it only when you need to share the
         token with its intended recipient.
       </p>
-      <details className="mt-5 rounded-2xl border border-portal-line bg-portal-mist p-4">
+      <details className="mt-5 rounded-2xl border border-portal-input-border bg-portal-input p-4">
         <summary className="cursor-pointer text-sm font-semibold text-portal-ink">
           Reveal registration code
         </summary>
-        <p className="mt-4 rounded-2xl bg-white p-4 font-mono text-lg font-semibold tracking-[0.14em] text-portal-ink">
+        <p className="mt-4 rounded-2xl bg-portal-card p-4 font-mono text-lg font-semibold tracking-[0.14em] text-portal-ink">
           {invitation.code}
         </p>
       </details>
@@ -113,8 +113,8 @@ function RegistrationPanel({ invitation }: { invitation: RegistrationInvitation 
   const user = invitation.registeredUser;
 
   return (
-    <section className="rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+    <section className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:p-8">
+      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
         Claim Details
       </p>
       <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -128,7 +128,7 @@ function RegistrationPanel({ invitation }: { invitation: RegistrationInvitation 
       </dl>
 
       {user ? (
-        <div className="mt-6 rounded-2xl border border-portal-line bg-portal-mist p-5">
+        <div className="mt-6 rounded-2xl border border-portal-input-border bg-portal-input p-5">
           <p className="text-sm font-semibold text-portal-ink">Registered user</p>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2">
             <DetailItem label="Name" value={user.name} />
@@ -138,7 +138,7 @@ function RegistrationPanel({ invitation }: { invitation: RegistrationInvitation 
           </dl>
         </div>
       ) : (
-        <p className="mt-6 rounded-2xl border border-dashed border-portal-line bg-portal-mist p-5 text-sm text-portal-muted">
+        <p className="mt-6 rounded-2xl border border-dashed border-portal-input-border bg-portal-input p-5 text-sm text-portal-muted">
           This token has not been claimed by a user yet.
         </p>
       )}
@@ -151,8 +151,8 @@ function ActionPanel({ invitation }: { invitation: RegistrationInvitation }) {
   const canDelete = invitation.status === "OPEN";
 
   return (
-    <section className="rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+    <section className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:p-8">
+      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
         Actions
       </p>
       <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -163,7 +163,7 @@ function ActionPanel({ invitation }: { invitation: RegistrationInvitation }) {
           <form action={approveRegistrationToken}>
             <input name="invitationId" type="hidden" value={invitation.id} />
             <button
-              className="inline-flex items-center gap-2 rounded-2xl bg-portal-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-portal-blue"
+              className="inline-flex items-center gap-2 rounded-2xl bg-portal-primary px-5 py-3 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus"
               type="submit"
             >
               <CheckCircle2 aria-hidden="true" className="size-5" strokeWidth={1.8} />
@@ -176,7 +176,7 @@ function ActionPanel({ invitation }: { invitation: RegistrationInvitation }) {
           <form action={revokeRegistrationToken}>
             <input name="invitationId" type="hidden" value={invitation.id} />
             <button
-              className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 bg-white px-5 py-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-50"
+              className="inline-flex items-center gap-2 rounded-2xl border border-portal-warning-border bg-portal-card px-5 py-3 text-sm font-semibold text-portal-warning-text transition hover:bg-portal-warning-background"
               type="submit"
             >
               <Trash2 aria-hidden="true" className="size-5" strokeWidth={1.8} />
@@ -186,7 +186,7 @@ function ActionPanel({ invitation }: { invitation: RegistrationInvitation }) {
         ) : null}
 
         {!canApprove && !canDelete ? (
-          <p className="rounded-2xl bg-portal-mist p-4 text-sm leading-7 text-portal-muted">
+          <p className="rounded-2xl bg-portal-input p-4 text-sm leading-7 text-portal-muted">
             No administrator action is available for a token with status {invitation.status}.
           </p>
         ) : null}
@@ -248,7 +248,7 @@ export default async function RegistrationTokenDetailPage({
       <div className="grid gap-6">
         <div className="flex justify-start">
           <Link
-            className="rounded-2xl border border-portal-line bg-white px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-blue hover:text-portal-blue"
+            className="rounded-2xl border border-portal-card-border bg-portal-card px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-primary hover:text-portal-primary"
             href="/account/registration-tokens"
           >
             Back to Tokens

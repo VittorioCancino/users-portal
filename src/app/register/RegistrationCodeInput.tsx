@@ -60,7 +60,7 @@ export function RegistrationCodeInput({
             <input
               aria-label={`Registration code character ${index + 1}`}
               autoComplete={index === 0 ? "one-time-code" : "off"}
-              className="aspect-square w-full rounded-2xl border border-portal-line bg-portal-mist text-center font-mono text-2xl font-semibold uppercase text-portal-ink outline-none transition placeholder:text-portal-muted/30 focus:border-portal-blue focus:bg-white focus:ring-4 focus:ring-portal-line"
+              className="aspect-square w-full rounded-2xl border border-portal-input-border bg-portal-input text-center font-mono text-2xl font-semibold uppercase text-portal-ink outline-none transition placeholder:text-portal-placeholder focus:border-portal-primary focus:bg-portal-input-active focus:ring-4 focus:ring-portal-primary-focus/30"
               inputMode="text"
               key={index}
               maxLength={1}
@@ -100,7 +100,7 @@ export function RegistrationCodeInput({
 
       {error ? (
         <p
-          className="rounded-2xl bg-rose-50 p-4 text-sm leading-7 text-rose-700"
+          className="rounded-2xl bg-portal-warning-background p-4 text-sm leading-7 text-portal-warning-text"
           role="alert"
         >
           {error}
@@ -108,7 +108,7 @@ export function RegistrationCodeInput({
       ) : null}
 
       <button
-        className="rounded-2xl bg-portal-ink px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-portal-blue disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-2xl bg-portal-primary px-5 py-3.5 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus disabled:cursor-not-allowed disabled:opacity-50"
         disabled={!isComplete || isPending}
         type="submit"
       >

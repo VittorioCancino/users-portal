@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-dvh bg-[radial-gradient(circle_at_20%_0%,rgba(37,99,235,0.14),transparent_28rem),linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] text-portal-ink antialiased">
+      <body className="min-h-dvh bg-portal-background bg-[radial-gradient(circle_at_20%_0%,rgba(57,190,248,0.10),transparent_28rem),linear-gradient(180deg,#020617_0%,#091a30_100%)] text-portal-ink antialiased">
         {children}
       </body>
     </html>
