@@ -41,7 +41,7 @@ export default async function CreateMaintainerUserPage({
   return (
     <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
       <section className="mx-auto grid w-full max-w-4xl gap-8">
-        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(57,190,248,0.12)] sm:p-8">
+        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.14)] sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">

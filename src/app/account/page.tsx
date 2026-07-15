@@ -57,7 +57,7 @@ function AdminMenu() {
 
           return (
             <Link
-              className="group flex min-h-[16rem] flex-col rounded-[1.5rem] border border-portal-input-border bg-portal-input p-5 transition hover:border-portal-primary hover:bg-portal-card hover:shadow-[0_1rem_2.5rem_rgba(57,190,248,0.10)]"
+              className="group flex min-h-[16rem] flex-col rounded-[1.5rem] border border-portal-input-border bg-portal-input p-5 transition hover:border-portal-primary hover:bg-portal-card hover:shadow-[0_1rem_2.5rem_rgba(14,226,231,0.14)]"
               href={item.href}
               key={item.href}
             >

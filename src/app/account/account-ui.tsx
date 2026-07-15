@@ -27,7 +27,7 @@ export function AccountError({ message }: { message: string }) {
   return (
     <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
       <section className="mx-auto grid w-full max-w-6xl gap-8">
-        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(57,190,248,0.12)] sm:p-8">
+        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.14)] sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
             Account
           </p>
@@ -63,7 +63,7 @@ export function AdminShell({
   return (
     <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
       <section className="mx-auto grid w-full max-w-7xl gap-8">
-        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(57,190,248,0.12)] sm:p-8">
+        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.14)] sm:p-8">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4 border-b border-portal-card-border pb-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex min-w-0 items-center gap-3">
@@ -110,7 +110,7 @@ export function UserShell({
   return (
     <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
       <section className="mx-auto grid w-full max-w-5xl gap-8">
-        <header className="flex flex-col gap-5 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(57,190,248,0.12)] sm:p-8 md:flex-row md:items-start md:justify-between">
+        <header className="flex flex-col gap-5 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.14)] sm:p-8 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
               User Account
