@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, Search, UserRoundSearch } from "lucide-react";
 
 import {
   getUserPortalClientId,
@@ -63,8 +64,16 @@ function UsersTable({
 }) {
   if (users.length === 0) {
     return (
-      <div className="grid min-h-56 place-items-center rounded-[1.5rem] border border-dashed border-[#5E639B] bg-[#25235B] p-8 text-center text-sm text-[#9497A9]">
-        No users match the selected search.
+      <div className="flex min-h-[27rem] flex-col items-center justify-center px-6 py-12 text-center">
+        <div className="grid size-28 place-items-center rounded-full border border-[#5E639B]/60 bg-[#25235B]/75 text-[#0EE2E7] shadow-[inset_0_1px_0_rgba(186,194,216,0.08)]">
+          <UserRoundSearch aria-hidden="true" size={54} strokeWidth={1.55} />
+        </div>
+        <h2 className="mt-6 text-2xl font-semibold tracking-[-0.025em] text-[#BAC2D8] sm:text-3xl">
+          No users found
+        </h2>
+        <p className="mt-3 text-base leading-7 text-[#9497A9]">
+          No users match the selected search.
+        </p>
       </div>
     );
   }
@@ -152,45 +161,48 @@ export default async function AddAdministratorPage({
   }
 
   return (
-    <main className="min-h-dvh bg-[radial-gradient(circle_at_50%_-15%,#4751B1_0%,transparent_34rem),linear-gradient(180deg,#393C92_0%,#1D1A49_56%,#130F39_100%)] px-5 py-8 sm:px-8 sm:py-10">
-      <section className="mx-auto grid w-full max-w-[90rem] gap-5 lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-2">
-        <aside className="relative isolate flex min-h-[36rem] flex-col overflow-hidden rounded-[2rem] border border-[#555BA3] bg-[#1D1A49] p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.18)] sm:p-8 lg:min-h-0 lg:p-10">
-          <Image
-            alt=""
-            className="-z-20 object-cover object-center opacity-90"
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            src="/images/maintainer/science-indigo-wallpaper.png"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40 bg-[linear-gradient(180deg,#1D1A49_0%,#1D1A49_42%,rgba(29,26,73,0)_100%)]"
-          />
+    <main className="relative isolate min-h-dvh overflow-hidden bg-[#070B31] px-5 py-8 sm:px-8 sm:py-10">
+      <Image
+        alt=""
+        className="z-0 object-cover object-center"
+        fill
+        priority
+        sizes="100vw"
+        src="/images/maintainer/maintainer-maker-minimal.png"
+        unoptimized
+      />
 
+      <section className="relative z-10 mx-auto grid w-full max-w-[90rem] gap-5 lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-2">
+        <aside className="relative flex min-h-[36rem] flex-col p-6 sm:p-8 lg:min-h-0 lg:p-10">
           <div className="relative z-10 flex w-full items-center justify-between gap-3">
             <Link
-              className="rounded-2xl border border-[#5E639B] bg-[#292969] px-4 py-2 text-sm font-semibold text-[#BAC2D8] transition hover:border-[#0EE2E7] hover:text-[#0EE2E7]"
+              className="inline-flex items-center gap-3 rounded-2xl border border-[#5E639B] bg-[#171B4D]/90 px-5 py-3 text-sm font-semibold text-[#BAC2D8] transition hover:border-[#0EE2E7] hover:text-[#0EE2E7]"
               href="/account/maintainer"
             >
+              <ArrowLeft aria-hidden="true" size={18} strokeWidth={1.8} />
               Back to Maintainer Menu
             </Link>
             <SignOutForm />
           </div>
 
-          <div className="relative z-10 flex flex-1 flex-col">
-            <div className="relative mt-auto py-16">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-10 inset-y-0 -z-10 bg-[linear-gradient(180deg,rgba(29,26,73,0)_0%,#1D1A49_18%,#1D1A49_82%,rgba(29,26,73,0)_100%)]"
-              />
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#0EE2E7]">
-                Maintainer Administrators
-              </p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.045em] text-[#BAC2D8] sm:text-5xl">
+          <div className="relative z-10 flex flex-1 items-center justify-center">
+            <div className="w-full max-w-[34rem] py-14 text-left">
+              <div className="flex items-center gap-3 text-[#0EE2E7]">
+                <Image
+                  alt=""
+                  height={28}
+                  src="/images/maintainer/maintainer-security.png"
+                  width={28}
+                />
+                <p className="text-sm font-bold uppercase tracking-[0.2em] sm:text-base">
+                  Maintainer Administrators
+                </p>
+              </div>
+              <h1 className="mt-8 text-5xl font-semibold leading-[1.02] tracking-[-0.05em] text-[#BAC2D8] sm:text-6xl xl:text-[4.5rem]">
                 Make user administrator
               </h1>
-              <p className="mt-5 text-sm leading-7 text-[#9497A9] sm:text-base">
+              <div aria-hidden="true" className="mt-8 h-0.5 w-14 bg-[#0EE2E7]" />
+              <p className="mt-7 max-w-[31rem] text-base leading-8 text-[#9497A9] sm:text-lg sm:leading-9">
                 Select an existing active resource-server user and assign the
                 admin role for the {clientId} service.
               </p>
@@ -198,30 +210,42 @@ export default async function AddAdministratorPage({
           </div>
         </aside>
 
-        <section className="grid content-start gap-5 rounded-[2rem] border border-[#555BA3] bg-[#1D1A49]/95 p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.12)] sm:p-8 lg:min-h-0 lg:p-10">
+        <section className="grid content-start gap-8 rounded-[2rem] border border-[#555BA3] bg-[#111644]/90 p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.12)] backdrop-blur-sm sm:p-8 lg:min-h-0 lg:grid-rows-[auto_1fr] lg:p-10">
           {notice ? <NoticeBanner message={notice} tone="success" /> : null}
           {pageError ? <NoticeBanner message={pageError} tone="error" /> : null}
 
-          <form className="grid gap-3 rounded-[1.5rem] border border-[#5E639B] bg-[#25235B] p-4 sm:grid-cols-[1fr_auto]" method="get">
-            <label className="grid gap-2 text-sm font-semibold text-[#BAC2D8]">
+          <form className="grid gap-4" method="get">
+            <label className="text-lg font-semibold text-[#BAC2D8] sm:text-xl" htmlFor="administrator-user-search">
               Search users
-              <input
-                className="rounded-2xl border border-[#5E639B] bg-[#1D1A49] px-4 py-3 text-sm font-normal text-[#BAC2D8] outline-none transition placeholder:text-[#535571] focus:border-[#0EE2E7] focus:bg-[#25235B]"
-                defaultValue={search}
-                name="search"
-                placeholder="Name, email, or subject"
-                type="search"
-              />
             </label>
-            <button
-              className="rounded-2xl bg-[#0EE2E7] px-5 py-3 text-sm font-semibold text-[#130F39] transition hover:bg-[#3EC3B4] sm:self-end"
-              type="submit"
-            >
-              Search
-            </button>
+            <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <div className="relative">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#9497A9]"
+                  size={21}
+                  strokeWidth={1.8}
+                />
+                <input
+                  className="w-full rounded-2xl border border-[#5E639B] bg-[#151943]/85 py-4 pl-12 pr-4 text-base font-normal text-[#BAC2D8] outline-none transition placeholder:text-[#535571] focus:border-[#0EE2E7] focus:bg-[#1D1A49]"
+                  defaultValue={search}
+                  id="administrator-user-search"
+                  name="search"
+                  placeholder="Name, email, or subject"
+                  type="search"
+                />
+              </div>
+              <button
+                className="inline-flex items-center justify-center gap-3 rounded-2xl bg-[#0EE2E7] px-7 py-4 text-base font-semibold text-[#130F39] transition hover:bg-[#3EC3B4] active:translate-y-px"
+                type="submit"
+              >
+                Search
+                <ArrowRight aria-hidden="true" size={20} strokeWidth={1.8} />
+              </button>
+            </div>
           </form>
 
-          <section className="grid min-h-72 gap-4 rounded-[1.75rem] border border-[#5E639B] bg-[#2D2E73]/70 p-4 sm:p-5">
+          <section className="grid min-h-[30rem] gap-4 rounded-[1.75rem] border border-[#5E639B]/70 bg-[#151943]/72 p-4 shadow-[inset_0_1px_0_rgba(186,194,216,0.05)] sm:p-5">
             <UsersTable clientId={clientId} users={users.items} />
           </section>
         </section>
