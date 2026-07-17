@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 import { AccountError, SignOutForm } from "../../../account-ui";
 import { createMaintainerUser } from "../../actions";
@@ -39,82 +40,91 @@ export default async function CreateMaintainerUserPage({
   const pageError = firstParam(params.error).trim();
 
   return (
-    <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
-      <section className="mx-auto grid w-full max-w-4xl gap-8">
-        <header className="rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-[0_2rem_5rem_rgba(14,226,231,0.14)] sm:p-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
+    <main className="min-h-dvh bg-[#050A2A] bg-[radial-gradient(ellipse_at_0%_100%,rgba(105,38,255,0.78)_0%,rgba(74,33,188,0.42)_22%,transparent_48%),radial-gradient(circle_at_72%_52%,rgba(0,128,214,0.28)_0%,rgba(0,77,166,0.14)_22%,transparent_46%),linear-gradient(135deg,#0B0D55_0%,#071440_52%,#030A24_100%)] px-5 py-8 sm:px-8 sm:py-10">
+      <section className="mx-auto grid w-full max-w-[100rem] overflow-hidden rounded-[2rem] border border-[#5E639B]/70 shadow-[0_2rem_5rem_rgba(7,11,49,0.48)] lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-[0.78fr_1.22fr]">
+        <header className="flex min-h-[34rem] flex-col border-b border-[#5E639B]/55 p-6 sm:p-8 lg:min-h-0 lg:border-b-0 lg:border-r lg:p-10 xl:p-12">
+          <div className="flex justify-start">
+            <Link
+              className="inline-flex items-center gap-3 rounded-2xl border border-[#5E639B] bg-[#111644]/85 px-5 py-3 text-sm font-semibold text-portal-ink transition hover:border-portal-primary hover:text-portal-primary"
+              href="/account/maintainer"
+            >
+              <ArrowLeft aria-hidden="true" className="size-5" strokeWidth={1.8} />
+              Back to Maintainer Menu
+            </Link>
+          </div>
+
+          <div className="flex flex-1 items-center py-14 lg:py-10">
+            <div className="w-full max-w-[32rem]">
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-portal-primary sm:text-base">
                 Maintainer Users
               </p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-portal-ink sm:text-5xl">
+              <h1 className="mt-7 text-5xl font-semibold leading-[1.02] tracking-[-0.05em] text-portal-ink sm:text-6xl">
                 Create a user
               </h1>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-portal-muted sm:text-base">
+              <div aria-hidden="true" className="mt-8 h-0.5 w-14 bg-portal-primary" />
+              <p className="mt-7 max-w-[30rem] text-base leading-8 text-portal-muted sm:text-lg sm:leading-9">
                 Create an active resource-server user account with a password
                 and enroll it into the user-portal service with the default user
                 role.
               </p>
             </div>
-            <SignOutForm />
           </div>
         </header>
 
-        <section className="grid gap-5 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:p-8">
-          <div className="flex justify-start">
-            <Link
-              className="rounded-2xl border border-portal-card-border bg-portal-card px-4 py-2 text-sm font-semibold text-portal-ink transition hover:border-portal-primary hover:text-portal-primary"
-              href="/account/maintainer"
-            >
-              Back to Maintainer Menu
-            </Link>
+        <section className="flex min-h-[42rem] flex-col p-6 sm:p-8 lg:min-h-0 lg:p-10 xl:p-12">
+          <div className="flex justify-end">
+            <SignOutForm />
           </div>
 
-          {notice ? <NoticeBanner message={notice} tone="success" /> : null}
-          {pageError ? <NoticeBanner message={pageError} tone="error" /> : null}
+          <div className="flex flex-1 items-center py-8 lg:py-6">
+            <div className="grid w-full gap-5 rounded-[1.75rem] border border-[#5E639B]/70 bg-[#0B1534]/88 p-6 shadow-[0_1.5rem_4rem_rgba(7,11,49,0.28)] sm:p-8 xl:p-10">
+              {notice ? <NoticeBanner message={notice} tone="success" /> : null}
+              {pageError ? <NoticeBanner message={pageError} tone="error" /> : null}
 
-          <form action={createMaintainerUser} className="grid gap-5">
-            <label className="grid gap-2">
-              <span className="text-sm font-medium text-portal-ink">Full name</span>
-              <input
-                autoComplete="name"
-                className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
-                name="name"
-                placeholder="Names and surnames"
-                required
-                type="text"
-              />
-            </label>
-            <label className="grid gap-2">
-              <span className="text-sm font-medium text-portal-ink">Email</span>
-              <input
-                autoComplete="email"
-                className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
-                name="email"
-                placeholder="name@example.com"
-                required
-                type="email"
-              />
-            </label>
-            <label className="grid gap-2">
-              <span className="text-sm font-medium text-portal-ink">Password</span>
-              <input
-                autoComplete="new-password"
-                className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
-                minLength={8}
-                name="password"
-                placeholder="8+ characters, number, symbol"
-                required
-                type="password"
-              />
-            </label>
-            <button
-              className="rounded-2xl bg-portal-primary px-5 py-3.5 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus"
-              type="submit"
-            >
-              Create User
-            </button>
-          </form>
+              <form action={createMaintainerUser} className="grid gap-7">
+                <label className="grid gap-3">
+                  <span className="text-base font-medium text-portal-ink">Full name</span>
+                  <input
+                    autoComplete="name"
+                    className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 px-5 py-4 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
+                    name="name"
+                    placeholder="Names and surnames"
+                    required
+                    type="text"
+                  />
+                </label>
+                <label className="grid gap-3">
+                  <span className="text-base font-medium text-portal-ink">Email</span>
+                  <input
+                    autoComplete="email"
+                    className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 px-5 py-4 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
+                    name="email"
+                    placeholder="name@example.com"
+                    required
+                    type="email"
+                  />
+                </label>
+                <label className="grid gap-3">
+                  <span className="text-base font-medium text-portal-ink">Password</span>
+                  <input
+                    autoComplete="new-password"
+                    className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 px-5 py-4 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
+                    minLength={8}
+                    name="password"
+                    placeholder="8+ characters, number, symbol"
+                    required
+                    type="password"
+                  />
+                </label>
+                <button
+                  className="mt-2 rounded-2xl bg-portal-primary px-5 py-4 text-base font-semibold text-[#130F39] shadow-[0_0.75rem_2rem_rgba(14,226,231,0.18)] transition hover:bg-portal-primary-focus active:translate-y-px"
+                  type="submit"
+                >
+                  Create User
+                </button>
+              </form>
+            </div>
+          </div>
         </section>
       </section>
     </main>
