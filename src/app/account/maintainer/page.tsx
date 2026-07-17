@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { UserPlus, UserRoundCog } from "lucide-react";
+import { ArrowRight, UserPlus, UserRoundCog } from "lucide-react";
 
 import { AccountError, SignOutForm } from "../account-ui";
 import { getMaintainerAccountContext } from "./maintainer-context";
@@ -31,59 +31,94 @@ export default async function MaintainerAccountPage() {
   }
 
   return (
-    <main className="min-h-dvh px-5 py-8 sm:px-8 sm:py-10">
-      <section className="mx-auto grid w-full max-w-6xl gap-8">
-        <header className="rounded-[2rem] border border-portal-line bg-white p-6 shadow-[0_2rem_5rem_rgba(37,99,235,0.12)] sm:p-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+    <main className="min-h-dvh bg-[#151943] px-5 py-8 text-portal-ink sm:px-8 sm:py-10">
+      <section className="mx-auto grid w-full max-w-[100rem] overflow-hidden rounded-[2rem] border border-[#5E639B]/70 bg-[#111644] shadow-[0_2rem_5rem_rgba(7,11,49,0.48)] lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-[minmax(20rem,0.72fr)_minmax(0,1.38fr)]">
+        <header className="flex min-h-[30rem] flex-col border-b border-[#5E639B]/55 bg-[#111644]/92 p-6 sm:p-8 lg:min-h-0 lg:border-b-0 lg:border-r lg:p-10 xl:p-12">
+          <div className="flex justify-end">
+            <SignOutForm maintainer />
+          </div>
+
+          <div className="flex flex-1 flex-col justify-center py-12 lg:py-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-portal-primary sm:text-base">
                 Service Maintainer
               </p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-portal-ink sm:text-5xl">
+              <h1 className="mt-6 text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-portal-ink sm:text-5xl">
                 Maintainer workspace
               </h1>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-portal-muted sm:text-base">
+              <p className="mt-8 max-w-[30rem] text-sm leading-7 text-portal-muted sm:text-base sm:leading-8">
                 Logged in as a user-portal service maintainer. Use this
                 bootstrap workspace to create users and assign the first portal
                 administrators.
               </p>
-              <p className="mt-4 inline-flex rounded-full border border-portal-line bg-portal-mist px-3 py-1.5 text-xs font-semibold text-portal-muted">
-                {context.user.email || context.user.name || context.user.id}
-              </p>
             </div>
-            <SignOutForm />
           </div>
+
+          <p className="inline-flex w-fit shrink-0 rounded-full border border-portal-input-border bg-portal-input px-3 py-1.5 text-xs font-semibold text-portal-muted">
+            {context.user.email || context.user.name || context.user.id}
+          </p>
         </header>
 
-        <section className="grid gap-4 md:grid-cols-2">
+        <section className="grid content-center gap-5 bg-[#151943] p-5 sm:p-8 lg:min-h-0 lg:w-full lg:grid-rows-2 lg:p-10 xl:p-12">
           {menuItems.map((item) => {
             const Icon = item.icon;
+            const isAdministratorWorkflow = item.label === "Administrators";
 
             return (
               <Link
-                className="group flex min-h-[16rem] flex-col rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm transition hover:border-portal-blue hover:shadow-[0_1rem_2.5rem_rgba(37,99,235,0.10)] sm:p-8"
+                className={`group relative grid min-h-[18rem] items-center gap-7 overflow-hidden rounded-[1.75rem] border bg-[#0B1534]/95 p-6 shadow-[0_1rem_2.5rem_rgba(7,11,49,0.28)] transition duration-200 hover:-translate-y-1 sm:p-8 md:grid-cols-[8.5rem_minmax(0,1fr)_auto] lg:min-h-0 xl:gap-10 ${
+                  isAdministratorWorkflow
+                    ? "border-[#7658B8]/70 hover:border-[#A584FF] hover:shadow-[0_1.5rem_3rem_rgba(165,132,255,0.13)]"
+                    : "border-[#2386A8]/70 hover:border-portal-primary hover:shadow-[0_1.5rem_3rem_rgba(14,226,231,0.12)]"
+                }`}
                 href={item.href}
                 key={item.href}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
-                      {item.label}
-                    </p>
-                    <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
-                      {item.title}
-                    </h2>
-                  </div>
-                  <span className="grid size-12 place-items-center rounded-2xl bg-portal-mist text-portal-blue transition group-hover:bg-portal-blue group-hover:text-white">
-                    <Icon aria-hidden="true" className="size-6" strokeWidth={1.8} />
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-y-0 left-0 w-px ${
+                    isAdministratorWorkflow ? "bg-[#A584FF]" : "bg-portal-primary"
+                  }`}
+                />
+
+                <div
+                  className={`grid size-[8.5rem] place-items-center rounded-[1.5rem] border bg-[#111A3B] shadow-[inset_0_1px_0_rgba(186,194,216,0.08)] transition group-hover:bg-[#151943] ${
+                    isAdministratorWorkflow
+                      ? "border-[#A584FF]/75 text-[#A584FF]"
+                      : "border-portal-primary/70 text-portal-primary"
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="size-16" strokeWidth={1.65} />
+                </div>
+
+                <div className="min-w-0">
+                  <p
+                    className={`text-xs font-bold uppercase tracking-[0.22em] sm:text-sm ${
+                      isAdministratorWorkflow ? "text-[#A584FF]" : "text-portal-primary"
+                    }`}
+                  >
+                    {item.label}
+                  </p>
+                  <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-portal-ink sm:text-4xl">
+                    {item.title}
+                  </h2>
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-portal-muted sm:text-base">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="flex items-center border-t border-[#5E639B]/55 pt-6 md:min-h-28 md:border-l md:border-t-0 md:pl-8 md:pt-0 xl:min-w-52">
+                  <span
+                    className={`inline-flex min-h-16 w-full items-center justify-center gap-4 rounded-2xl border px-6 text-base font-semibold transition ${
+                      isAdministratorWorkflow
+                        ? "border-[#A584FF] bg-transparent text-[#A584FF] group-hover:bg-[#A584FF] group-hover:text-[#130F39]"
+                        : "border-portal-primary bg-portal-primary text-[#130F39] group-hover:bg-portal-primary-focus"
+                    }`}
+                  >
+                    Open workflow
+                    <ArrowRight aria-hidden="true" className="size-5" strokeWidth={1.8} />
                   </span>
                 </div>
-                <p className="mt-5 text-sm leading-7 text-portal-muted">
-                  {item.description}
-                </p>
-                <span className="mt-auto pt-6 text-sm font-semibold text-portal-blue transition group-hover:text-portal-ink">
-                  Open workflow
-                </span>
               </Link>
             );
           })}

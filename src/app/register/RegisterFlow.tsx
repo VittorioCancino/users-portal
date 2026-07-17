@@ -44,7 +44,7 @@ function RegistrationHeader({ stage }: { stage: RegistrationStage }) {
 
   return (
     <>
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+      <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
         {content.eyebrow}
       </p>
       <h1 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -59,7 +59,7 @@ function RegistrationHeader({ stage }: { stage: RegistrationStage }) {
 
 function RegistrationSuccess() {
   return (
-    <div className="rounded-[1.5rem] border border-emerald-100 bg-emerald-50 p-5 text-emerald-800">
+    <div className="rounded-[1.5rem] border border-portal-input-border bg-portal-background-highlight p-5 text-portal-primary">
       <div className="flex items-center gap-2">
         <CheckCircle2 aria-hidden="true" className="size-5" strokeWidth={1.8} />
         <p className="text-sm font-semibold">Registration submitted correctly</p>
@@ -85,8 +85,8 @@ function AccountSetupForm({
 }) {
   return (
     <div className="grid gap-5">
-      <div className="rounded-2xl border border-portal-line bg-portal-mist p-4">
-        <div className="flex items-center gap-2 text-emerald-700">
+      <div className="rounded-2xl border border-portal-input-border bg-portal-input p-4">
+        <div className="flex items-center gap-2 text-portal-primary">
           <CheckCircle2 aria-hidden="true" className="size-5" strokeWidth={1.8} />
           <p className="text-sm font-semibold">Code verified</p>
         </div>
@@ -108,7 +108,7 @@ function AccountSetupForm({
         <span className="text-sm font-medium text-portal-ink">Full name</span>
         <input
           autoComplete="name"
-          className="w-full rounded-2xl border border-portal-line bg-portal-mist px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-muted/55 focus:border-portal-blue focus:ring-4 focus:ring-portal-line"
+          className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
           name="name"
           placeholder="Names and surnames"
           required
@@ -122,7 +122,7 @@ function AccountSetupForm({
         <span className="text-sm font-medium text-portal-ink">Email</span>
         <input
           autoComplete="email"
-          className="w-full rounded-2xl border border-portal-line bg-portal-mist px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-muted/55 focus:border-portal-blue focus:ring-4 focus:ring-portal-line"
+          className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
           name="email"
           placeholder="name@alumnos.uai.cl"
           required
@@ -136,7 +136,7 @@ function AccountSetupForm({
         <span className="text-sm font-medium text-portal-ink">Password</span>
         <input
           autoComplete="new-password"
-          className="w-full rounded-2xl border border-portal-line bg-portal-mist px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-muted/55 focus:border-portal-blue focus:ring-4 focus:ring-portal-line"
+          className="w-full rounded-2xl border border-portal-input-border bg-portal-input px-4 py-3.5 text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/30"
           minLength={8}
           name="password"
           placeholder="8+ characters, number, symbol"
@@ -148,9 +148,9 @@ function AccountSetupForm({
         </span>
       </label>
 
-      <label className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+      <label className="flex gap-3 rounded-2xl border border-portal-warning-border bg-portal-warning-background p-4 text-sm leading-6 text-portal-warning-text">
         <input
-          className="mt-1 size-4 shrink-0 accent-portal-blue"
+          className="mt-1 size-4 shrink-0 accent-portal-primary"
           name="privacyAcknowledged"
           required
           type="checkbox"
@@ -165,7 +165,7 @@ function AccountSetupForm({
 
       {error ? (
         <p
-          className="rounded-2xl bg-rose-50 p-4 text-sm leading-7 text-rose-700"
+          className="rounded-2xl bg-portal-warning-background p-4 text-sm leading-7 text-portal-warning-text"
           role="alert"
         >
           {error}
@@ -173,7 +173,7 @@ function AccountSetupForm({
       ) : null}
 
       <button
-        className="rounded-2xl bg-portal-ink px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-portal-blue disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-2xl bg-portal-primary px-5 py-3.5 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus disabled:cursor-not-allowed disabled:opacity-50"
         disabled={isPending}
         type="submit"
       >
@@ -200,7 +200,7 @@ export function RegisterFlow() {
         <div className="mt-8 grid gap-4">
           <RegistrationSuccess />
           <Link
-            className="flex w-full items-center justify-center rounded-2xl bg-portal-ink px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-portal-blue"
+            className="flex w-full items-center justify-center rounded-2xl bg-portal-primary px-5 py-3.5 text-sm font-semibold text-portal-ink transition hover:bg-portal-primary-focus"
             href="/"
           >
             Back to Portal Menu

@@ -41,9 +41,9 @@ function AdminMenu() {
   ];
 
   return (
-    <section className="grid gap-5 rounded-[2rem] border border-portal-line bg-white p-6 shadow-sm sm:p-8">
+    <section className="grid gap-5 rounded-[2rem] border border-portal-card-border bg-portal-card p-6 shadow-sm sm:p-8">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-blue">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-portal-primary">
           Quick Menu
         </p>
         <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-portal-ink">
@@ -57,20 +57,20 @@ function AdminMenu() {
 
           return (
             <Link
-              className="group flex min-h-[16rem] flex-col rounded-[1.5rem] border border-portal-line bg-portal-mist p-5 transition hover:border-portal-blue hover:bg-white hover:shadow-[0_1rem_2.5rem_rgba(37,99,235,0.10)]"
+              className="group flex min-h-[16rem] flex-col rounded-[1.5rem] border border-portal-input-border bg-portal-input p-5 transition hover:border-portal-primary hover:bg-portal-card hover:shadow-[0_1rem_2.5rem_rgba(14,226,231,0.14)]"
               href={item.href}
               key={item.href}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-portal-blue">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-portal-primary">
                     {item.label}
                   </p>
                   <h3 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-portal-ink">
                     {item.title}
                   </h3>
                 </div>
-                <span className="grid size-10 place-items-center rounded-full bg-white text-portal-blue transition group-hover:bg-portal-blue group-hover:text-white">
+                <span className="grid size-10 place-items-center rounded-full bg-portal-card text-portal-primary transition group-hover:bg-portal-primary-focus group-hover:text-portal-ink">
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
                 </span>
               </div>
@@ -81,7 +81,7 @@ function AdminMenu() {
                 <div className="mt-auto flex flex-wrap gap-2 pt-5">
                   {item.workflows.map((workflow) => (
                     <span
-                      className="rounded-full border border-portal-line bg-white px-2.5 py-1 text-xs font-semibold text-portal-muted"
+                      className="rounded-full border border-portal-card-border bg-portal-card px-2.5 py-1 text-xs font-semibold text-portal-muted"
                       key={workflow}
                     >
                       {workflow}

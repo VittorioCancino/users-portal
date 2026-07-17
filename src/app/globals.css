@@ -1,17 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-portal-ink: #111827;
-  --color-portal-mist: #f8fafc;
-  --color-portal-card: #ffffff;
-  --color-portal-blue: #2563eb;
-  --color-portal-cyan: #06b6d4;
-  --color-portal-muted: #64748b;
-  --color-portal-line: #dbeafe;
+  --color-portal-background: #130F39;
+  --color-portal-background-highlight: #292969;
+  --color-portal-card: #1D1A49;
+  --color-portal-card-border: #5E639B;
+  --color-portal-input: #25235B;
+  --color-portal-input-active: #292969;
+  --color-portal-input-border: #5E639B;
+  --color-portal-primary: #0EE2E7;
+  --color-portal-primary-focus: #3EC3B4;
+  --color-portal-secondary: #1FA3E0;
+  --color-portal-accent: #3EC3B4;
+  --color-portal-ink: #BAC2D8;
+  --color-portal-muted: #9497A9;
+  --color-portal-placeholder: #535571;
+  --color-portal-warning-background: #43295D;
+  --color-portal-warning-border: #5E639B;
+  --color-portal-warning-text: #BAC2D8;
+  --color-portal-yellow: #0EE2E7;
+  --color-portal-yellow-focus: #3EC3B4;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html,
