@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Mail } from "lucide-react";
 
 import { AccountError, SignOutForm } from "../../../account-ui";
 import { createMaintainerUser } from "../../actions";
@@ -84,37 +85,62 @@ export default async function CreateMaintainerUserPage({
               <form action={createMaintainerUser} className="grid gap-7">
                 <label className="grid gap-3">
                   <span className="text-base font-medium text-portal-ink">Full name</span>
-                  <input
-                    autoComplete="name"
-                    className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 px-5 py-4 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
-                    name="name"
-                    placeholder="Names and surnames"
-                    required
-                    type="text"
-                  />
+                  <div className="relative">
+                    <Image
+                      alt=""
+                      className="pointer-events-none absolute left-4 top-1/2 size-7 -translate-y-1/2"
+                      height={28}
+                      src="/images/maintainer/create-user-name-icon.png"
+                      width={28}
+                    />
+                    <input
+                      autoComplete="name"
+                      className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 py-4 pl-14 pr-5 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
+                      name="name"
+                      placeholder="Names and surnames"
+                      required
+                      type="text"
+                    />
+                  </div>
                 </label>
                 <label className="grid gap-3">
                   <span className="text-base font-medium text-portal-ink">Email</span>
-                  <input
-                    autoComplete="email"
-                    className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 px-5 py-4 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
-                    name="email"
-                    placeholder="name@example.com"
-                    required
-                    type="email"
-                  />
+                  <div className="relative">
+                    <Mail
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-white"
+                      strokeWidth={1.8}
+                    />
+                    <input
+                      autoComplete="email"
+                      className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 py-4 pl-14 pr-5 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
+                      name="email"
+                      placeholder="name@example.com"
+                      required
+                      type="email"
+                    />
+                  </div>
                 </label>
                 <label className="grid gap-3">
                   <span className="text-base font-medium text-portal-ink">Password</span>
-                  <input
-                    autoComplete="new-password"
-                    className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 px-5 py-4 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
-                    minLength={8}
-                    name="password"
-                    placeholder="8+ characters, number, symbol"
-                    required
-                    type="password"
-                  />
+                  <div className="relative">
+                    <Image
+                      alt=""
+                      className="pointer-events-none absolute left-4 top-1/2 size-7 -translate-y-1/2"
+                      height={28}
+                      src="/images/maintainer/create-user-password-icon.png"
+                      width={28}
+                    />
+                    <input
+                      autoComplete="new-password"
+                      className="w-full rounded-2xl border border-portal-input-border bg-[#151943]/90 py-4 pl-14 pr-5 text-base text-portal-ink outline-none placeholder:text-portal-placeholder focus:border-portal-primary focus:ring-4 focus:ring-portal-primary-focus/25"
+                      minLength={8}
+                      name="password"
+                      placeholder="8+ characters, number, symbol"
+                      required
+                      type="password"
+                    />
+                  </div>
                 </label>
                 <button
                   className="mt-2 rounded-2xl bg-portal-primary px-5 py-4 text-base font-semibold text-[#130F39] shadow-[0_0.75rem_2rem_rgba(14,226,231,0.18)] transition hover:bg-portal-primary-focus active:translate-y-px"
