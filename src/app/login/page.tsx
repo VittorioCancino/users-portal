@@ -46,8 +46,14 @@ export default function LoginPage() {
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             <form
               action={loginAsUser}
-              className="flex min-h-[15rem] flex-col justify-end rounded-[1.5rem] bg-[linear-gradient(145deg,#111d55_0%,#182b83_52%,#123d78_100%)] p-6 text-left shadow-[0_1.5rem_3rem_rgba(30,64,175,0.22)] sm:p-8"
+              className="flex min-h-[15rem] flex-col rounded-[1.5rem] bg-[linear-gradient(145deg,#111d55_0%,#182b83_52%,#123d78_100%)] p-6 text-left shadow-[0_1.5rem_3rem_rgba(30,64,175,0.22)] sm:p-8"
             >
+              <span
+                aria-hidden="true"
+                className="grid size-14 place-items-center rounded-full bg-[#1c357d] ring-1 ring-white/10"
+              >
+                <span className="block size-7 bg-[#22d3ee] [mask-image:url('/icons/login-user.png')] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]" />
+              </span>
               <button
                 className="mt-auto flex w-full items-center justify-between rounded-xl border border-white/15 bg-[#0b1743]/70 px-5 py-4 text-left text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#67e8f9]/60 hover:bg-[#102264] active:translate-y-0"
                 type="submit"
@@ -59,7 +65,13 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="flex min-h-[15rem] flex-col justify-end rounded-[1.5rem] border border-[#d5e3ff] bg-white p-6 text-left shadow-[0_1.5rem_3rem_rgba(148,163,184,0.16)] sm:p-8">
+            <div className="flex min-h-[15rem] flex-col rounded-[1.5rem] border border-[#d5e3ff] bg-white p-6 text-left shadow-[0_1.5rem_3rem_rgba(148,163,184,0.16)] sm:p-8">
+              <span
+                aria-hidden="true"
+                className="grid size-14 place-items-center rounded-full bg-[#eff6ff] ring-1 ring-[#dbeafe]"
+              >
+                <span className="block size-7 bg-portal-blue [mask-image:url('/icons/login-token.png')] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]" />
+              </span>
               <Link
                 className="mt-auto flex w-full items-center justify-between rounded-xl border border-[#9bbcff] bg-white px-5 py-4 text-sm font-semibold text-portal-blue transition hover:-translate-y-0.5 hover:border-portal-blue hover:bg-[#f7faff] active:translate-y-0"
                 href="/register"
