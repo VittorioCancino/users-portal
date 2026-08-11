@@ -18,19 +18,12 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative isolate min-h-dvh overflow-hidden bg-[radial-gradient(ellipse_at_50%_48%,rgba(219,234,254,0.95)_0%,rgba(239,246,255,0.82)_27%,rgba(248,250,252,0.96)_58%,#f8fafc_100%)] px-4 py-5 sm:px-6 sm:py-8 lg:px-10">
-      <div className="pointer-events-none absolute -left-44 top-[18%] size-[38rem] rounded-full bg-[#6366f1]/18 blur-3xl" />
-      <div className="pointer-events-none absolute left-[34%] top-[30%] size-[34rem] rounded-full bg-[#93c5fd]/24 blur-3xl" />
-      <div className="pointer-events-none absolute -right-40 top-[28%] size-[40rem] rounded-full bg-[#22d3ee]/18 blur-3xl" />
+    <main className="relative isolate min-h-dvh overflow-hidden bg-white bg-[url('/backgrounds/login-ambient.png')] bg-cover bg-center bg-no-repeat px-4 py-5 sm:px-6 sm:py-8 lg:px-10">
 
-      <section className="relative mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-[1180px] items-center justify-center overflow-hidden rounded-[2rem] border border-[#d5e3ff] bg-white/70 px-6 py-12 shadow-[0_2rem_6rem_rgba(37,99,235,0.14)] backdrop-blur sm:min-h-[calc(100dvh-4rem)] sm:px-10 lg:px-16">
-        <div className="relative w-full max-w-[960px]">
+      <section className="relative mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-[1180px] items-center justify-center px-6 py-12 sm:min-h-[calc(100dvh-4rem)] sm:px-10 lg:px-16">
+        <div className="relative -translate-y-10 w-full max-w-[960px]">
           <div className="text-center">
-            <div className="mx-auto grid size-16 place-items-center rounded-[1.35rem] bg-portal-blue text-base font-black tracking-[-0.08em] text-white shadow-[0_0_0_6px_rgba(255,255,255,0.78),0_1rem_2rem_rgba(37,99,235,0.22)]">
-              UP
-            </div>
-
-            <p className="mt-8 text-xs font-bold uppercase tracking-[0.24em] text-portal-blue">
+            <p className="mt-0 text-xs font-bold uppercase tracking-[0.24em] text-portal-blue">
               User Portal
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-[-0.055em] text-portal-ink sm:text-5xl lg:text-[3.4rem]">
@@ -46,7 +39,7 @@ export default function LoginPage() {
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             <form
               action={loginAsUser}
-              className="flex min-h-[15rem] flex-col rounded-[1.5rem] bg-[linear-gradient(145deg,#111d55_0%,#182b83_52%,#123d78_100%)] p-6 text-left shadow-[0_1.5rem_3rem_rgba(30,64,175,0.22)] sm:p-8"
+              className="flex min-h-[15rem] flex-col rounded-[1.5rem] bg-[radial-gradient(circle_at_100%_0%,rgba(49,46,129,0.9),transparent_48%),linear-gradient(145deg,#111d55_0%,#182b83_52%,#123d78_100%)] p-6 text-left shadow-[0_1.5rem_3rem_rgba(30,64,175,0.22),0_0_2.5rem_rgba(79,70,229,0.28)] sm:p-8"
             >
               <span
                 aria-hidden="true"
@@ -65,7 +58,7 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="flex min-h-[15rem] flex-col rounded-[1.5rem] border border-[#d5e3ff] bg-white p-6 text-left shadow-[0_1.5rem_3rem_rgba(148,163,184,0.16)] sm:p-8">
+            <div className="flex min-h-[15rem] flex-col rounded-[1.5rem] border border-[#d5e3ff] bg-white p-6 text-left shadow-[0_1.5rem_3rem_rgba(148,163,184,0.16),0_0_2.5rem_rgba(34,211,238,0.24)] sm:p-8">
               <span
                 aria-hidden="true"
                 className="grid size-14 place-items-center rounded-full bg-[#eff6ff] ring-1 ring-[#dbeafe]"
