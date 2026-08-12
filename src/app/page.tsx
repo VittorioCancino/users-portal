@@ -18,44 +18,49 @@ export default function HomePage() {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center px-5 py-8 sm:px-8 sm:py-10">
-      <section className="w-full max-w-[38rem] rounded-[2rem] border border-portal-line bg-white p-6 text-center shadow-[0_2rem_5rem_rgba(37,99,235,0.10)] sm:p-10">
-        <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-portal-ink text-sm font-black tracking-[-0.08em] text-white">
-          UP
+    <main className="relative min-h-dvh overflow-hidden bg-[url('/backgrounds/maintainer-split.png')] bg-cover bg-center bg-no-repeat">
+      <section className="relative grid min-h-dvh w-full lg:grid-cols-2">
+        <div className="flex min-h-dvh items-center bg-[url('/backgrounds/maintainer-left.png')] bg-[length:100%_100%] bg-center bg-no-repeat px-8 py-16 sm:px-14 lg:px-16">
+          <div className="max-w-[42rem] text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#3b82f6]">
+              Service Maintainer
+            </p>
+            <h1 className="mt-5 text-5xl font-semibold tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]">
+              Maintainer Portal
+            </h1>
+          </div>
         </div>
 
-        <p className="mt-8 text-xs font-bold uppercase tracking-[0.24em] text-portal-blue">
-          Service Maintainer
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-portal-ink sm:text-5xl">
-          Maintainer Portal
-        </h1>
-        <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-portal-muted sm:text-base">
-          Use the bootstrap maintainer account to configure this user-portal
-          instance, define administrators, and open user workflows when the
-          service is ready.
-        </p>
+        <div className="flex items-center px-8 py-16 sm:px-14 lg:px-16">
+          <div className="w-full max-w-[40rem]">
+            <p className="text-center text-base font-semibold leading-8 text-portal-ink sm:text-lg">
+              Use the bootstrap maintainer account to configure this user-portal
+              instance, define administrators, and open user workflows when the
+              service is ready.
+            </p>
 
-        <form action={loginAsMaintainer} className="mt-9">
-          <button
-            className="w-full rounded-2xl bg-portal-ink px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-portal-blue"
-            type="submit"
-          >
-            Login as service maintainer
-          </button>
-        </form>
+            <form action={loginAsMaintainer} className="mt-10">
+              <button
+                className="flex w-full items-center justify-center rounded-2xl bg-[linear-gradient(100deg,#101b55,#1d4ed8)] px-5 py-5 text-base font-semibold text-white shadow-[0_1rem_2rem_rgba(30,64,175,0.20)] transition hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0"
+                type="submit"
+              >
+                Login as service maintainer
+              </button>
+            </form>
 
-        <p className="mx-auto mt-5 max-w-md text-xs leading-6 text-portal-muted">
-          Maintainer credentials are generated during service bootstrap and are
-          scoped to this user-portal service.
-        </p>
+            <p className="mx-auto mt-8 max-w-md text-center text-sm leading-7 text-portal-muted">
+              Maintainer credentials are generated during service bootstrap and are
+              scoped to this user-portal service.
+            </p>
 
-        <Link
-          className="mt-6 inline-flex text-sm font-semibold text-portal-blue transition hover:text-portal-ink"
-          href="/login"
-        >
-          User or administrator login
-        </Link>
+            <Link
+              className="mt-8 flex justify-center text-xl font-semibold tracking-[-0.025em] text-portal-blue transition hover:text-portal-ink sm:text-2xl"
+              href="/login"
+            >
+              User or administrator login
+            </Link>
+          </div>
+        </div>
       </section>
     </main>
   );
