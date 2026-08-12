@@ -62,7 +62,7 @@ export default function HomePage() {
             </div>
 
             <Link
-              className="mt-8 flex justify-center text-xl font-semibold tracking-[-0.025em] text-portal-blue transition hover:text-portal-ink sm:text-2xl"
+              className="mt-8 flex justify-center text-lg font-semibold tracking-[-0.025em] text-portal-blue transition hover:text-portal-ink sm:text-xl"
               href="/login"
             >
               User or administrator login

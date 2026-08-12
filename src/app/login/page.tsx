@@ -26,7 +26,7 @@ export default function LoginPage() {
             <p className="mt-0 text-xs font-bold uppercase tracking-[0.24em] text-portal-blue">
               User Portal
             </p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.055em] text-portal-ink sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.055em] text-portal-ink sm:text-5xl lg:text-[4.5rem]">
               User and admin login
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-portal-muted sm:text-base">
