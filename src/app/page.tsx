@@ -48,10 +48,18 @@ export default function HomePage() {
               </button>
             </form>
 
-            <p className="mx-auto mt-8 max-w-md text-center text-sm leading-7 text-portal-muted">
-              Maintainer credentials are generated during service bootstrap and are
-              scoped to this user-portal service.
-            </p>
+            <div className="mx-auto mt-8 flex max-w-md items-start gap-3 text-left">
+              <span
+                aria-hidden="true"
+                className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-[#eff6ff] ring-1 ring-[#bfdbfe]"
+              >
+                <span className="block size-5 bg-[#1e3a8a] [mask-image:url('/icons/information.png')] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]" />
+              </span>
+              <p className="text-sm leading-7 text-portal-muted">
+                Maintainer credentials are generated during service bootstrap and are
+                scoped to this user-portal service.
+              </p>
+            </div>
 
             <Link
               className="mt-8 flex justify-center text-xl font-semibold tracking-[-0.025em] text-portal-blue transition hover:text-portal-ink sm:text-2xl"
